@@ -23,6 +23,7 @@ import {
 } from './equivalency.js';
 import { deptDivisionIndex, majorDepartments, styleOf, styleScore } from './scheduleStyle.js';
 import { coversCourse, expandPlacedSet } from './crossList.js';
+import { seatKey } from './seats.js';
 
 // ---------------------------------------------------------------- helpers ---
 
@@ -220,16 +221,17 @@ function dataQuality(c) {
 }
 
 // Choose which member of an OR-group to schedule when none is placed:
-// in-catalog, recently offered, non-stub, shortest own chain, then alphabetical.
+// in-catalog, recently offered, non-stub, shortest own chain, most open
+// seats, then alphabetical.
 function pickOrMember(orGroup, data, seen) {
   const scored = orGroup
     .filter((cid) => data.courses[cid])
     .map((cid) => {
       const c = data.courses[cid];
       const depth = chainDepth(cid, data, new Set(seen));
-      return { cid, s: [dataQuality(c), depth, cid] };
+      return { cid, s: [dataQuality(c), depth, ...seatKey(c)] };
     })
-    .sort((a, b) => (a.s[0] - b.s[0]) || (a.s[1] - b.s[1]) || byCourseId(a.s[2], b.s[2]));
+    .sort((a, b) => cmp(a.s, b.s) || byCourseId(a.cid, b.cid));
   return scored[0]?.cid || null;
 }
 
@@ -542,12 +544,15 @@ function generateOnce(plan, data, { scope, targetLoad, maxLoad, bans, pathPrefer
           if (!eligibleByEquiv(cid, placedNow)) continue;
           if ((c.prereqs || []).some((g) => !orGroupSatisfied(g, placedBefore, eqGroups, data.courses))) continue;
           const mustNow = mustStartNow(cid) ? 0 : 1;
+          const seat = seatKey(c);
           const score = [
             mustNow,                                        // chains that must start now
             scarcity.get(cid) ?? 9,                         // (a) single-purpose first
             -(gating.get(cid) ?? 0),                        // (b) unlock prerequisites early
+            seat[0],                                        // open seats before no data before full
             -(c.offeredVerified && c.offered.length === 1 && c.offered[0] === term(s) ? 1 : 0), // scarce offerings now
             dataQuality(c),                                 // verified, current data first
+            seat[1],                                        // roomier courses first (coarse bands)
             styleScore(cid, {
               style: packStyle,
               semesterIds: p.semesters[s].courseIds,
@@ -555,6 +560,7 @@ function generateOnce(plan, data, { scope, targetLoad, maxLoad, bans, pathPrefer
               divIndex,
               data,
             }),
+            seat[2],                                        // most open seats within a band
             depthOf(cid),                                   // shallow chains as final nudge
             cid,
           ];

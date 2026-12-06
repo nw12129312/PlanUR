@@ -236,6 +236,10 @@ for code, e in catalog.items():
         'source': WINDOW_SOURCE,
         'stub': False,
     }
+    # Enrolled/capacity from the newest CDCS term that listed the course;
+    # auto-generate prefers courses with more open seats.
+    if e.get('seats'):
+        courses[code]['seats'] = dict(e['seats'])
 
 # Courses referenced by clusters but not scheduled in the two harvested terms:
 # create stub entries so they are searchable/placeable, clearly flagged.
