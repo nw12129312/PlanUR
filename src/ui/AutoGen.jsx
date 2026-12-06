@@ -73,7 +73,7 @@ export function GenerateBar({ plan, data, onGenerate, onLockAll, onClear, canCle
           </Button>
         )}
       </div>
-      <div className="flex flex-col items-center gap-1">
+      <div className="flex flex-col items-center gap-0.5">
       <div className="flex flex-wrap items-center justify-center gap-1.5 whitespace-nowrap">
       <Button kind="primary" disabled={!canGenerate}
         onClick={() => onGenerate(scopeFromKey(scopeKey), Number(target), accelerated ? 'accelerated' : 'auto')}>
