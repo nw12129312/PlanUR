@@ -29,14 +29,14 @@ export function CourseSearch({ data, plan, selectedPrograms, selectedClusters, p
     for (const p of selectedPrograms) {
       if (p.status !== 'ACTIVE') continue;
       for (const g of p.requirementGroups || []) {
-        opts.push({ key: `${p.id}::${g.id}`, label: `${p.name} ${p.degree} — ${g.label}` });
+        opts.push({ key: `${p.id}::${g.id}`, label: `${p.name} ${p.degree}: ${g.label}` });
       }
       if (p.upperLevelWriting?.rule) {
-        opts.push({ key: `${p.id}::__ulw`, label: `${p.name} ${p.degree} — ${p.upperLevelWriting.label}` });
+        opts.push({ key: `${p.id}::__ulw`, label: `${p.name} ${p.degree}: ${p.upperLevelWriting.label}` });
       }
     }
     for (const cl of selectedClusters) {
-      opts.push({ key: `cluster::${cl.id}`, label: `Cluster — ${cl.name}` });
+      opts.push({ key: `cluster::${cl.id}`, label: `Cluster: ${cl.name}` });
     }
     return opts;
   }, [selectedPrograms, selectedClusters]);

@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Icon } from './icons.jsx';
-import { Meter, SevChip, Tag, IconButton, Panel, Select } from './bits.jsx';
+import { Meter, Count, SevChip, Tag, IconButton, Panel, Select } from './bits.jsx';
 import { getTrackChoice } from '../engine/model.js';
 import { familyForProgram } from '../engine/pathways.js';
 import { describeRequirement } from '../engine/requirementOptions.js';
@@ -122,7 +122,7 @@ function OptionList({ courses, data, placedSet, actionFor, onPick }) {
   );
 }
 
-// A requirement group: meter always visible, options on demand. Only groups
+// A requirement group: have/need count always visible, options on demand. Only groups
 // that actually offer a choice get a disclosure — an all_of has nothing to pick.
 function RequirementRow({ group: g, program, data, placedSet, onAutoFill, onPickOption, trackChoice, onChooseTrack }) {
   const spec = useMemo(() => {
@@ -153,9 +153,10 @@ function RequirementRow({ group: g, program, data, placedSet, onAutoFill, onPick
           type="button"
           onClick={(e) => { e.preventDefault(); onAutoFill(program.id, g.id); }}
           title="Auto-fill just this requirement (adds courses; changes nothing else)"
-          className="inline-flex shrink-0 items-center gap-0.5 rounded px-1 text-xs font-semibold text-ink-3 hover:bg-accent-soft hover:text-accent"
-        ><Icon name="bolt" size="sm" /> Fill</button>
+          className="shrink-0 rounded px-1 text-xs font-semibold text-accent hover:bg-accent-soft"
+        >Fill</button>
       )}
+      <Count have={g.have} need={g.need} complete={g.complete} />
     </>
   );
 
@@ -182,7 +183,6 @@ function RequirementRow({ group: g, program, data, placedSet, onAutoFill, onPick
       <div>
         <div className="mb-0.5 flex items-baseline gap-2">{head}</div>
         {picker}
-        <Meter have={g.have} need={g.need} complete={g.complete} />
         <details className="group/req mt-0.5">
           <summary className="cursor-pointer list-none">
             <div className="flex items-center gap-1">
@@ -228,7 +228,6 @@ function RequirementRow({ group: g, program, data, placedSet, onAutoFill, onPick
       <div>
         <div className="mb-0.5 flex items-baseline gap-2">{head}</div>
         {picker}
-        <Meter have={g.have} need={g.need} complete={g.complete} />
       </div>
     );
   }
@@ -236,14 +235,13 @@ function RequirementRow({ group: g, program, data, placedSet, onAutoFill, onPick
   return (
     <details className="group/req">
       <summary className="cursor-pointer list-none">
-        <div className="mb-0.5 flex items-baseline gap-2">
+        <div className="mb-0.5 flex items-center gap-1">
           <Icon name="chevronRight" size="sm"
-            className="mt-0.5 shrink-0 text-ink-3 transition-transform group-open/req:rotate-90" />
+            className="-ml-0.5 shrink-0 text-ink-3 transition-transform group-open/req:rotate-90" />
           {head}
         </div>
         {picker}
-        <Meter have={g.have} need={g.need} complete={g.complete} />
-        <div className="mt-0.5 pl-4 text-xs font-medium text-ink-2">{spec.summary}</div>
+        <div className="pl-4 text-xs text-ink-3">{spec.summary}</div>
       </summary>
 
       <div className="mt-1.5 space-y-2 pl-4">
@@ -320,7 +318,7 @@ function ProgramCard({ program, result, data, plan, onAutoFill, placedSet, onPic
           <Tag tone="warn">Requirements not loaded</Tag>
         </div>
         <p className="mt-1 text-xs leading-snug text-ink-2">
-          This program is a placeholder — progress can't be checked yet.{' '}
+          This program is a placeholder, so progress can't be checked yet.{' '}
           <a className="text-accent underline" href={program.sourceUrl} target="_blank" rel="noreferrer">
             Official requirements page 
           </a>
@@ -366,7 +364,7 @@ function ProgramCard({ program, result, data, plan, onAutoFill, placedSet, onPic
           })}
         />
       )}
-      <div className="mt-2 space-y-2">
+      <div className="mt-2 space-y-2.5">
         {result.groups.map((g) => (
           <RequirementRow
             key={g.id}
@@ -407,7 +405,7 @@ function ClusterCard({ cluster, result }) {
           : <span className="tnum text-xs text-ink-3">{result.percent}%</span>}
       </div>
       <div className="mt-0.5 text-xs text-ink-3">
-        {cluster.homeDept} · {cluster.division.replace('-', ' ')}
+        {cluster.homeDept} · {cluster.division.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ')}
       </div>
       {cluster.status === 'PARTIAL_PARSE' && (
         <div className="mt-1"><Tag tone="warn" title={ruleInfo('CLUSTER_PARTIAL_PARSE').text}>Non-standard rule, verify</Tag></div>
@@ -415,11 +413,13 @@ function ClusterCard({ cluster, result }) {
       <div className="mt-2 space-y-1.5">
         {result.groups.map((g) => (
           <div key={g.id}>
-            <div className="mb-0.5 truncate text-xs text-ink-2" title={g.label}>
-              {g.unit === 'credits' ? `${g.need} credits` : `${g.need} course${g.need > 1 ? 's' : ''}`} from list
+            <div className="mb-0.5 flex items-baseline gap-2">
+              <span className="min-w-0 flex-1 truncate text-xs font-semibold text-ink-2" title={g.label}>
+                {g.unit === 'credits' ? `${g.need} credits` : `${g.need} course${g.need > 1 ? 's' : ''}`} from list
+              </span>
+              <Count have={g.have} need={g.need} complete={g.complete} />
             </div>
-            <Meter have={g.have} need={g.need} complete={g.complete} />
-          </div>
+              </div>
         ))}
       </div>
       {result.usedCourseIds.size > 0 && (
@@ -462,7 +462,7 @@ export function Checklist({ data, plan, progress, violations, clustersNeeded, on
             <span className="tnum text-lg font-bold text-ink">{planned}</span>
             <span className="text-[13px] text-ink-3">/ {required} credit hours</span>
           </div>
-          <div className="mt-1"><Meter have={planned} need={required} complete={planned >= required} /></div>
+          <div className="mt-1.5"><Meter have={planned} need={required} complete={planned >= required} count={false} /></div>
           {(byStatus.completed > 0 || byStatus.in_progress > 0) && (
             <p className="tnum mt-1 text-xs text-ink-2">
               <span className="font-semibold text-good">{byStatus.completed}</span> completed
@@ -519,13 +519,13 @@ export function Checklist({ data, plan, progress, violations, clustersNeeded, on
             Rule checks
             {violations.length === 0 && <span className="ml-2 font-normal text-good">all clear</span>}
           </h3>
-          <div className="space-y-1">
+          <div className="space-y-2.5">
             {[...errors, ...warnings, ...infos].map((x, i) => (
-                <div key={i} className="flex items-start gap-1.5">
+                <div key={i}>
                   <SevChip severity={x.severity} title={`${ruleInfo(x.ruleId).title}: ${ruleInfo(x.ruleId).text}`}>
                     {ruleInfo(x.ruleId).title}
                   </SevChip>
-                  <span className="min-w-0 flex-1 text-xs leading-snug text-ink-2">{x.message}</span>
+                  <p className="pl-[18px] text-xs leading-snug text-ink-2">{x.message}</p>
                 </div>
             ))}
           </div>

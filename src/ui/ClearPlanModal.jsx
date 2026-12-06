@@ -12,7 +12,7 @@ export function ClearPlanModal({ planName, onCancel, onConfirm }) {
   }, [onCancel]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm"
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
       role="alertdialog" aria-modal="true" aria-labelledby="clear-plan-title" aria-describedby="clear-plan-body"
       onClick={onCancel}>
       <div className="w-full max-w-md rounded-lg bg-surface p-6 shadow-lg" onClick={(e) => e.stopPropagation()}>

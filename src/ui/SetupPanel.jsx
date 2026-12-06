@@ -16,7 +16,7 @@ function ProgramSelect({ programs, value, onChange, placeholder, exclude = [] })
     .filter((p) => !exclude.includes(p.id) || p.id === value)
     .map((p) => ({
       value: p.id,
-      label: `${p.name} (${p.degree})${p.status !== 'ACTIVE' ? ' — requirements not loaded' : ''}`,
+      label: `${p.name} (${p.degree})${p.status !== 'ACTIVE' ? ' (requirements not loaded)' : ''}`,
       keywords: `${p.name} ${p.degree} ${p.id} ${(p.departments || []).join(' ')}`,
     }));
   return (
@@ -47,7 +47,7 @@ export function SetupPanel({ data, plan, clustersNeeded, coverage, onChange }) {
     .filter((cl) => !plan.clusterIds.includes(cl.id))
     .map((cl) => ({
       value: cl.id,
-      label: `${cl.name} — ${cl.homeDept} (${cl.id})`,
+      label: `${cl.name}, ${cl.homeDept} (${cl.id})`,
       keywords: `${cl.name} ${cl.homeDept} ${cl.id} ${cl.description || ''} ${DIV_LABEL[cl.division] || ''}`,
       group: DIV_LABEL[cl.division] || cl.division,
     }));
@@ -67,7 +67,7 @@ export function SetupPanel({ data, plan, clustersNeeded, coverage, onChange }) {
               checked={plan.doubleDegree}
               onChange={(e) => onChange({ ...plan, doubleDegree: e.target.checked })}
             />
-            Double degree (two BS, or BA + BS) — 136 credit hours
+            Double degree (two BS, or BA + BS), 136 credit hours
           </label>
         )}
       </div>
@@ -98,7 +98,7 @@ export function SetupPanel({ data, plan, clustersNeeded, coverage, onChange }) {
           return (
             <div key={cid} className="flex min-h-9 items-center gap-1.5 rounded-md bg-ground pl-2.5 pr-0.5 text-[13px]">
               <span className="min-w-0 flex-1 truncate font-medium text-ink"
-                title={cl ? `${cid} · ${DIV_LABEL[cl.division]} — ${cl.description}` : cid}>
+                title={cl ? `${cid} · ${DIV_LABEL[cl.division]}: ${cl.description}` : cid}>
                 {cl?.name || cid}
               </span>
               {cl && <span className="shrink-0 text-xs text-ink-3">{DIV_LABEL[cl.division]}</span>}

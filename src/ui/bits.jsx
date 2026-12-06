@@ -12,7 +12,9 @@ function optionMatches(option, query) {
   return tokens.every((t) => hay.includes(t));
 }
 
-export function Meter({ have, need, complete }) {
+// A progress bar. Pass count={false} when the have/need figure is already
+// shown on the label row, so the number is not repeated beside the bar.
+export function Meter({ have, need, complete, count = true }) {
   const pct = need ? Math.min(100, Math.round((100 * have) / need)) : 0;
   return (
     <div className="flex items-center gap-2 min-w-0">
@@ -22,8 +24,17 @@ export function Meter({ have, need, complete }) {
           style={{ width: `${pct}%`, transitionDuration: 'var(--dur)' }}
         />
       </div>
-      <span className="tnum shrink-0 text-xs font-medium text-ink-3">{have}/{need}</span>
+      {count && <span className="tnum shrink-0 text-xs font-medium text-ink-3">{have}/{need}</span>}
     </div>
+  );
+}
+
+// The have/need figure for a label row: green once the requirement is met.
+export function Count({ have, need, complete }) {
+  return (
+    <span className={`tnum shrink-0 text-xs font-medium ${complete ? 'text-good' : 'text-ink-3'}`}>
+      {Math.min(have, need)}/{need}
+    </span>
   );
 }
 
@@ -69,7 +80,7 @@ export function Tag({ tone = 'neutral', children, title, icon }) {
     >
       {icon && <Icon name={icon} size="sm" />}
       <span className="chip-text">{children}</span>
-      {title && <span className="sr-only"> — {title}</span>}
+      {title && <span className="sr-only">, {title}</span>}
     </span>
   );
 }

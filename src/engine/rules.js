@@ -37,7 +37,7 @@ export const RULES = {
   },
   EQUIV_CONFLICT: {
     title: 'Equivalent-path conflict',
-    text: 'These courses are alternative paths to the same requirement ("A instead of B"), not stackable courses — a plan may follow only one path per equivalency group.',
+    text: 'These courses are alternative paths to the same requirement ("A instead of B"), not stackable courses. A plan may follow only one path per equivalency group.',
   },
   OVERLAP_MAJOR_MAJOR: {
     title: 'Double-major overlap cap',

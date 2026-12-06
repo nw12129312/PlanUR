@@ -65,7 +65,7 @@ export function checkEquivalencyConflicts(plan, equivalencyGroups) {
           severity: 'error',
           courseId: cid,
           groupId: g.id,
-          message: `${desc} both belong to the ${g.name} group — choose one path.`,
+          message: `${desc} both belong to the ${g.name} group, so choose one path.`,
         });
       }
     }
@@ -88,7 +88,7 @@ export function conflictForAdd(plan, courseId, equivalencyGroups) {
       existing,
       message:
         `${existing.join(' + ')} already commits your ${group.name} to the ` +
-        `${committed.name} path. Adding ${courseId} would conflict — remove ` +
+        `${committed.name} path. Adding ${courseId} would conflict, so remove ` +
         `${existing.join(' / ')} first if you want to switch paths.`,
     };
   }

@@ -122,7 +122,7 @@ export function checkDuplicates(plan, data = {}) {
       out.push(v('DUPLICATE_COURSE', 'error',
         sameCode
           ? `${cid} appears more than once in the plan.`
-          : `${cid} is the same cross-listed course as ${first} — count it once.`,
+          : `${cid} is the same cross-listed course as ${first}, so count it once.`,
         { courseId: cid, semesterId: sem?.id }));
     } else {
       seen.set(key, cid);

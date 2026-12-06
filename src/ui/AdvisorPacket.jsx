@@ -29,7 +29,7 @@ function slugFilename(name) {
 /** Opens the print dialog. Choose “Save as PDF” to attach the packet to email. */
 export function exportAdvisorPdf(planName) {
   const prev = document.title;
-  document.title = `${slugFilename(planName)} — UR schedule for advisor`;
+  document.title = `${slugFilename(planName)}: UR schedule for advisor`;
   let restored = false;
   const restore = () => {
     if (restored) return;
@@ -87,7 +87,7 @@ export function AdvisorPacket({
             <li key={p.id}>
               <strong>{p.type === 'minor' ? 'Minor' : 'Major'}:</strong>{' '}
               {p.name} ({p.degree})
-              {p.status !== 'ACTIVE' ? ' — requirements not loaded in this tool' : ''}
+              {p.status !== 'ACTIVE' ? ' (requirements not loaded in this tool)' : ''}
               {plan.doubleDegree && p.type === 'major' ? ' · double degree' : ''}
               {(() => {
                 const r = progress.programs.find((x) => x.programId === p.id);
@@ -111,7 +111,7 @@ export function AdvisorPacket({
             {pwr.satisfied
               ? `satisfied via ${pwr.via.join(' + ')}`
               : pwr.transferOnly
-                ? `transfer/AP only (${(pwr.via || []).join(' + ') || 'see notes'}) — confirm with adviser`
+                ? `transfer/AP only (${(pwr.via || []).join(' + ') || 'see notes'}); confirm with adviser`
                 : 'not yet planned'}
           </li>
         </ul>
@@ -280,7 +280,7 @@ export function AdvisorPacket({
           <ul className="ap-plain">
             {[...errors, ...warnings].map((v, i) => (
               <li key={i}>
-                <strong>{v.severity === 'error' ? 'Error' : 'Warning'} — {ruleInfo(v.ruleId).title}:</strong>{' '}
+                <strong>{v.severity === 'error' ? 'Error' : 'Warning'}: {ruleInfo(v.ruleId).title}.</strong>{' '}
                 {v.message}
               </li>
             ))}

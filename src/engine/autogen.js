@@ -153,7 +153,7 @@ function buildLedger(plan, data, scope) {
         candidates: finalCands,
         flexible,
         rule: def.rule,
-        reason: `${program.name} ${program.degree} — ${g.label}` +
+        reason: `${program.name} ${program.degree}: ${g.label}` +
           (g.chosenTrack ? ` (${g.chosenTrack})` : ''),
         kind: 'program',
       });
@@ -522,7 +522,7 @@ function generateOnce(plan, data, { scope, targetLoad, maxLoad, bans, pathPrefer
     const pwrEntry = allEntries.find((e) => e.kind === 'pwr');
     if (pwrEntry && s === startIdx && !coversCourse(placedAll, 'WRTG 105', data.courses) &&
         credits() + (data.courses['WRTG 105']?.credits ?? 4) <= maxLoad) {
-      place('WRTG 105', s, 'Primary Writing Requirement — placed first', true);
+      place('WRTG 105', s, 'Primary Writing Requirement, placed first', true);
       pwrEntry.need = 0;
     }
 
@@ -680,7 +680,7 @@ function generateOnce(plan, data, { scope, targetLoad, maxLoad, bans, pathPrefer
       const depth = chainDepth(cid, data);
       if (startIdx + depth > lastIdx) {
         why = `${cid} requires ${depth} sequential prerequisite course${depth > 1 ? 's' : ''} ` +
-          `(${chainString(cid, data, placedSet)}); that chain no longer fits — start it by semester ${lastIdx - depth + 1}`;
+          `(${chainString(cid, data, placedSet)}); that chain no longer fits. Start it by semester ${lastIdx - depth + 1}`;
         break;
       }
       const c = data.courses[cid];
@@ -696,7 +696,7 @@ function generateOnce(plan, data, { scope, targetLoad, maxLoad, bans, pathPrefer
       requirement: e.reason,
       remaining: e.need,
       unit: e.unit || 'courses',
-      message: `${e.reason}: ${e.need} ${e.unit === 'credits' ? 'credits' : `course${e.need > 1 ? 's' : ''}`} still unmet — ${why}.`,
+      message: `${e.reason}: ${e.need} ${e.unit === 'credits' ? 'credits' : `course${e.need > 1 ? 's' : ''}`} still unmet: ${why}.`,
     });
   }
   warnings.push(...notes, ...ledgerNotes.filter((n) => !notes.includes(n)));
