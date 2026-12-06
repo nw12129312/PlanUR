@@ -1,0 +1,176 @@
+{
+  "id": "major-pasa-ba",
+  "type": "major",
+  "name": "Physics and Astronomy",
+  "degree": "BA",
+  "school": "sas",
+  "division": "natural-sciences",
+  "departments": [
+    "PHYS",
+    "ASTR"
+  ],
+  "status": "ACTIVE",
+  "sourceUrl": "https://www.sas.rochester.edu/pas/undergraduate/BA-physics-astronomy.html",
+  "sourcedOn": "2026-12-06",
+  "snapshot": "data-src/pages/pas/pas_undergraduate_BA-physics-astronomy.html",
+  "clustersRequired": 2,
+  "allowedClusterDivisions": [
+    "humanities",
+    "social-sciences"
+  ],
+  "totalCreditsOverride": null,
+  "overlapCapOverride": null,
+  "minMajorGPA": 2.0,
+  "programChecks": {
+    "totalCourses": null,
+    "minFromDepts": null,
+    "max100Level": null
+  },
+  "notes": [
+    "The department page writes PHY / AST / MTH; the registrar catalog uses PHYS / ASTR / MATH, the form used here.",
+    "The BA is the broader degree, suited to double majors; students preparing for graduate school should consider the BS.",
+    "PHYS 141-143 (honors) are encouraged. ASTR 111 in the first year and ASTR 142 in the sophomore year are strongly recommended but not required.",
+    "At least a 2.0 (C) average in astronomy, physics and mathematics courses must be maintained. Courses must be approved by the undergraduate astronomy advisor.",
+    "Graduate-level courses generally cannot be substituted for undergraduate core requirements."
+  ],
+  "requirementGroups": [
+    {
+      "id": "precon-calc",
+      "label": "Pre-concentration: calculus sequence",
+      "rule": {
+        "type": "sequence_one_of",
+        "sequences": [
+          [
+            "MATH 161",
+            "MATH 162",
+            "MATH 164",
+            "MATH 165"
+          ],
+          [
+            "MATH 171",
+            "MATH 172",
+            "MATH 173",
+            "MATH 174"
+          ]
+        ]
+      },
+      "sourceQuote": "One of the following calculus sequences: MTH 161, 162, 164, and 165; MTH 171, 172, 173, and 174"
+    },
+    {
+      "id": "precon-physics",
+      "label": "Pre-concentration: introductory physics (3)",
+      "rule": {
+        "type": "sequence_one_of",
+        "sequences": [
+          [
+            "PHYS 121",
+            "PHYS 122",
+            "PHYS 123"
+          ],
+          [
+            "PHYS 141",
+            "PHYS 142",
+            "PHYS 143"
+          ]
+        ]
+      },
+      "sourceQuote": "Three introductory physics courses: PHY 121 or PHY 141; PHY 122 or PHY 142; PHY 123 or PHY 143"
+    },
+    {
+      "id": "astro-core",
+      "label": "Astronomy and relativity courses (2)",
+      "rule": {
+        "type": "n_of",
+        "n": 2,
+        "options": [
+          "PHYS 231",
+          "ASTR 232",
+          "ASTR 233",
+          "ASTR 241",
+          "ASTR 242",
+          "ASTR 243",
+          "ASTR 244W",
+          "ASTR 265"
+        ]
+      },
+      "sourceQuote": "Two of the following: PHY 231: Gravitation and General Relativity; AST 232; AST 233; AST 241; AST 242; AST 243; AST 244W: Observational Astronomy; AST 265: Physics of Planetary Interiors"
+    },
+    {
+      "id": "physics-core",
+      "label": "Core physics courses (2)",
+      "rule": {
+        "type": "n_of",
+        "n": 2,
+        "options": [
+          "PHYS 217",
+          "PHYS 227",
+          "PHYS 235W",
+          "PHYS 237"
+        ]
+      },
+      "sourceQuote": "Three other 200-level physics or astronomy courses, two of which must be from the following: PHY 217; PHY 227; PHY 235W; PHY 237"
+    },
+    {
+      "id": "phys-astr-elective",
+      "label": "One more 200-level physics or astronomy course",
+      "rule": {
+        "type": "n_from_filter",
+        "n": 1,
+        "filter": {
+          "depts": [
+            "PHYS",
+            "ASTR"
+          ],
+          "minNumber": 200,
+          "maxNumber": 399,
+          "minCredits": 4
+        }
+      },
+      "sourceQuote": "Three other 200-level physics or astronomy courses, two of which must be from the following"
+    },
+    {
+      "id": "technical-electives",
+      "label": "Two additional 200-level technical courses",
+      "rule": {
+        "type": "n_from_filter",
+        "n": 2,
+        "filter": {
+          "depts": [
+            "PHYS",
+            "ASTR",
+            "MATH",
+            "CHEM",
+            "BIOL",
+            "EESC",
+            "OPT",
+            "ME",
+            "ECE",
+            "BME",
+            "CHE",
+            "CSC"
+          ],
+          "minNumber": 200,
+          "maxNumber": 399,
+          "minCredits": 4
+        }
+      },
+      "sourceQuote": "Two additional 200-level technical courses in: Physics; Mathematics; Another science or engineering"
+    }
+  ],
+  "upperLevelWriting": {
+    "label": "Upper-level writing within the major",
+    "rule": {
+      "type": "n_of",
+      "n": 2,
+      "options": [
+        "PHYS 235W",
+        "PHYS 243W",
+        "PHYS 245W",
+        "ASTR 244W",
+        "ASTR 393W"
+      ]
+    },
+    "sourceQuote": "PHY 235W; PHY 243W; PHY 245W; AST 244W: Observational Astronomy; AST 393W: Senior Thesis",
+    "note": "NEEDS VERIFICATION: the page states no explicit ULW policy; modeled on the major's W-designated courses, as for the BS."
+  }
+}

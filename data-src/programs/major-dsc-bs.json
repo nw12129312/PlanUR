@@ -25,7 +25,7 @@
     "max100Level": null
   },
   "notes": [
-    "The Goergen Institute page lists the BA and BS together; this entry encodes the shared requirements. Any BS-only additions beyond these are NOT captured - confirm with gids-undergrad@rochester.edu.",
+    "The Goergen Institute page lists the BA and BS together. The BS adds the supplementary courses (MATH 201, MATH 203 and one advanced CSC/DSCC course); the BA (major-dsc-ba) is otherwise identical.",
     "Prerequisite courses must be complete or in progress before declaring the major, and cannot be taken Satisfactory/Fail. They may be satisfied by AP credit or by testing.",
     "The DSCC core courses are cross-listed with computer science: DSCC/CSC 242, DSCC/CSC 240, DSCC/CSC 261.",
     "One core option is a PAIR - STAT 216 together with either STAT 217 or STAT 226W - rather than a single course. Both routes are modeled: the one-course DSCC 265 path or the two-course STAT path.",
@@ -156,6 +156,39 @@
         ]
       },
       "sourceQuote": "Plus ONE of the following: DSCC 201: Tools for Data Science; DSCC 275: Time Series Analysis & Forecasting in Data Science; CSC 282: Design and Analysis of Efficient Algorithms"
+    },
+    {
+      "id": "bs-supplementary",
+      "label": "BS supplementary: probability and mathematical statistics",
+      "rule": {
+        "type": "all_of",
+        "courses": [
+          "MATH 201",
+          "MATH 203"
+        ]
+      },
+      "sourceQuote": "Only Bachelor of Science (BS) students are required to take supplementary courses. BS students must take BOTH: MATH 201: Introduction to Probability; MATH 203: Introduction to Mathematical Statistics"
+    },
+    {
+      "id": "bs-supplementary-elective",
+      "label": "BS supplementary: one advanced CSC/DSCC course",
+      "rule": {
+        "type": "n_of",
+        "n": 1,
+        "options": [
+          "CSC 244",
+          "CSC 245",
+          "CSC 246",
+          "CSC 247",
+          "CSC 248",
+          "CSC 249",
+          "CSC 252",
+          "CSC 282",
+          "DSCC 201",
+          "DSCC 275"
+        ]
+      },
+      "sourceQuote": "Plus ONE of the following: CSC 244; CSC 245: Deep Learning; CSC 246: Machine Learning; CSC 247: Natural Language Processing; CSC 248; CSC 249: Machine Vision; CSC 252: Computer Organization; CSC 282; DSCC 201: Tools for Data Science; DSCC 275: Time Series Analysis and Forecasting in Data Science"
     },
     {
       "id": "concentration",

@@ -1,15 +1,15 @@
 {
  "builtOn": "2026-07-03",
  "counts": {
-  "courses": 6177,
-  "stubCourses": 701,
+  "courses": 6178,
+  "stubCourses": 702,
   "clusters": 198,
-  "programs": 183,
-  "activePrograms": 182,
+  "programs": 187,
+  "activePrograms": 186,
   "equivalencyGroups": 16,
   "activeEquivalencyGroups": 16,
   "crossListFamilies": 950,
-  "notRecentlyOffered": 647,
+  "notRecentlyOffered": 648,
   "examCredit": 35
  },
  "catalogHarvestedOn": "2026-11-26",
