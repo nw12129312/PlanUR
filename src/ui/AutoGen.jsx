@@ -77,7 +77,7 @@ export function GenerateBar({ plan, data, onGenerate, onLockAll, onClear, canCle
       <div className="flex flex-wrap items-center justify-center gap-1.5 whitespace-nowrap">
       <Button kind="primary" disabled={!canGenerate}
         onClick={() => onGenerate(scopeFromKey(scopeKey), Number(target), accelerated ? 'accelerated' : 'auto')}>
-        {busy ? 'Generating…' : <><Icon name="bolt" size="sm" /> Auto-generate</>}
+        {busy ? 'Generating…' : 'Auto-generate'}
       </Button>
 
       <details ref={optionsRef} className="group/opts relative">
@@ -151,14 +151,14 @@ export function GenerateBar({ plan, data, onGenerate, onLockAll, onClear, canCle
 // click on the secondary button.
 export function CoverageModal({ coverage, onAdjust, onProceed }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Divisional coverage warning" onClick={onAdjust}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-label="Divisional coverage warning" onClick={onAdjust}>
       <div className="w-full max-w-md rounded-lg bg-surface p-6 shadow-lg" onClick={(e) => e.stopPropagation()}>
         <h2 className="display mb-1 flex items-center gap-2 text-xl text-ink">
           <Icon name="warning" size="md" className="text-warn" /> Check your divisional coverage
         </h2>
         <p className="text-sm leading-snug text-ink-2">{coverage.message}</p>
         <p className="mt-2 text-xs leading-snug text-ink-3">
-          You can still generate a plan — this is advisory, and you can add a cluster or minor later.
+          You can still generate a plan. This is advisory, and you can add a cluster or minor later.
         </p>
         <div className="mt-3 flex flex-wrap justify-end gap-2">
           <Button kind="quiet" onClick={onProceed}>Proceed anyway</Button>
@@ -238,7 +238,7 @@ export function DiffModal({ base, result, data, onApply, onClose }) {
       <div className="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-lg bg-surface shadow-lg" onClick={(e) => e.stopPropagation()}>
         <header className="flex items-center gap-2 px-4 pb-2 pt-4">
           <h2 className="display text-xl text-ink">Review generated changes</h2>
-          <span className="text-xs text-ink-3">{ops.length} change{ops.length === 1 ? '' : 's'} · attempt {result.attempts}</span>
+          <span className="text-xs text-ink-3">{ops.length} change{ops.length === 1 ? '' : 's'}</span>
           <span className="flex-1" />
           <Button kind="quiet" onClick={() => setSelected(new Set(ops.map(opKey)))}>All</Button>
           <Button kind="quiet" onClick={() => setSelected(new Set())}>None</Button>
@@ -246,14 +246,14 @@ export function DiffModal({ base, result, data, onApply, onClose }) {
 
         <div className="min-h-0 flex-1 overflow-y-auto px-4 py-3">
           {ops.length === 0 && (
-            <p className="py-4 text-center text-sm text-ink-3">Nothing to change — the plan already satisfies everything in scope.</p>
+            <p className="py-4 text-center text-sm text-ink-3">Nothing to change. The plan already satisfies everything in scope.</p>
           )}
-          <ul className="space-y-1.5">
+          <ul className="space-y-0.5">
             {ops.map((op) => {
               const st = OP_STYLE[op.type];
               const c = data.courses[op.cid];
               return (
-                <li key={opKey(op)} className="flex items-start gap-2 rounded-lg bg-surface-2 px-2.5 py-2">
+                <li key={opKey(op)} className="flex items-start gap-2.5 rounded-md px-1.5 py-1.5 hover:bg-surface-2">
                   <input
                     type="checkbox"
                     className="mt-1"
@@ -283,13 +283,13 @@ export function DiffModal({ base, result, data, onApply, onClose }) {
             <div className="mt-4 space-y-1.5">
               {result.infeasible.map((x, i) => (
                 <div key={`inf${i}`} className="flex items-start gap-1.5">
-                  <SevChip severity="warning" title="Auto-generate could not satisfy this within the current semesters.">infeasible</SevChip>
+                  <SevChip severity="warning" title="Auto-generate could not satisfy this within the current semesters.">Not possible</SevChip>
                   <span className="text-xs leading-snug text-ink-2">{x.message}</span>
                 </div>
               ))}
               {result.warnings.map((w, i) => (
                 <div key={`w${i}`} className="flex items-start gap-1.5">
-                  <SevChip severity="info" title="Generation note">note</SevChip>
+                  <SevChip severity="info" title="Generation note">Note</SevChip>
                   <span className="text-xs leading-snug text-ink-2">{w}</span>
                 </div>
               ))}

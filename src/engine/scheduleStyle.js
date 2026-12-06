@@ -13,7 +13,7 @@ export const SCHEDULE_STYLES = [
   {
     id: 'focused',
     label: 'Subject blocks',
-    blurb: 'Let one or two departments dominate a semester — a CSC-heavy term, then an English-heavy term.',
+    blurb: 'Let one or two departments dominate a semester: a CSC-heavy term, then an English-heavy term.',
   },
   {
     id: 'frontload-major',

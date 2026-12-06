@@ -627,7 +627,7 @@ export default function App() {
       <header className="site-header">
         <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2 lg:px-4">
           <div className="flex shrink-0 items-center">
-            <h1 className="wordmark" aria-label="PlanUR — UR Schedule Builder">
+            <h1 className="wordmark" aria-label="PlanUR, UR Schedule Builder">
               Plan<span className="wordmark-u">U</span><span className="wordmark-r">R</span>
             </h1>
           </div>
@@ -657,7 +657,7 @@ export default function App() {
             <div className="flex items-center gap-1">
               <SaveStatus status={dirty && saveState === 'saved' ? 'saving' : saveState} sync={syncState} backend={store.storageBackendKind()} />
               <Button kind="quiet" onClick={() => exportAdvisorPdf(plan.name)}
-                title="Opens the print dialog — choose Save as PDF to email your adviser">
+                title="Opens the print dialog. Choose Save as PDF to email your adviser">
                 Export PDF
               </Button>
               <Button kind="quiet" onClick={() => setModalOpen(true)}>My plans</Button>

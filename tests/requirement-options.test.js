@@ -68,14 +68,14 @@ describe('choice semantics per rule type', () => {
     const d = describeRequirement({ rule: { type: 'sequence_one_of',
       sequences: [['MATH 161', 'MATH 162'], ['MATH 141', 'MATH 142', 'MATH 143']] } }, DATA);
     expect(d.kind).toBe('sequence');
-    expect(d.summary).toBe('Complete ONE of 2 sequences');
+    expect(d.summary).toBe('Complete one of 2 sequences');
     expect(d.sets.map((s) => s.name)).toEqual(['MATH 161 → MATH 162', 'MATH 141 → MATH 143']);
   });
 
   it('track_n_of says the courses must come from a single track', () => {
     const d = describeRequirement({ rule: { type: 'track_n_of', n: 3,
       tracks: { Alpha: ['A 1', 'A 2', 'A 3'], Beta: ['B 1', 'B 2', 'B 3'] } } }, DATA);
-    expect(d.summary).toBe('3 courses — all from ONE of 2 tracks');
+    expect(d.summary).toBe('3 courses, all from one of 2 tracks');
     expect(d.sets).toHaveLength(2);
   });
 

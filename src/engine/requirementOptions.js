@@ -65,14 +65,14 @@ export function describeRequirement(group, data, opts = {}) {
     }));
     return { kind: 'sequence', choice: sets.length > 1, sets, total: sets.length,
       summary: sets.length > 1
-        ? `Complete ONE of ${sets.length} sequences`
+        ? `Complete one of ${sets.length} sequences`
         : `Complete the ${plural(sets[0]?.courses.length || 0, 'course', 'courses')} in order` };
   }
 
   if (r.type === 'track_n_of') {
     const sets = Object.entries(r.tracks).map(([name, courses]) => ({ name, courses: [...courses] }));
     return { kind: 'track', choice: sets.length > 1, sets, total: sets.length, need: r.n,
-      summary: `${plural(r.n, 'course', 'courses')} — all from ONE of ${sets.length} tracks` };
+      summary: `${plural(r.n, 'course', 'courses')}, all from one of ${sets.length} tracks` };
   }
 
   if (r.type === 'breadth_outside_track') {

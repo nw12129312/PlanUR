@@ -29,7 +29,7 @@ const EQUIV_BADGES = (() => {
     const { group, paths } = hits[0];
     m.set(cid, {
       name: group.name,
-      title: `Part of: ${group.name} — choose one path.\nThis course is on the ` +
+      title: `Part of: ${group.name}. Choose one path.\nThis course is on the ` +
         `${paths.map((p) => p.name).join(' / ')} path.\nAll paths: ` +
         group.paths.map((p) => p.name).join(' · '),
     });
@@ -60,7 +60,7 @@ export function namedInstructors(c) {
 }
 
 function detailsTitle(c) {
-  const parts = [`${c.id} — ${c.title}`];
+  const parts = [`${c.id} ${c.title}`];
   parts.push(`${c.credits} cr${c.creditsVerified ? '' : ' (assumed)'} · offered: ${offeredLabel(c)}`);
   const instructors = namedInstructors(c);
   if (instructors.length) parts.push('Instructors: ' + instructors.join('; '));
@@ -384,7 +384,7 @@ export function CourseCard({ course: c, placed, uses = [], shortUses = false, vi
                 <Tag
                   tone="neutral"
                   icon="link"
-                  title={`Same class as ${crossListings.join(', ')}${c.crossListingSource ? ` — ${c.crossListingSource}` : ''}`}
+                  title={`Same class as ${crossListings.join(', ')}${c.crossListingSource ? ` (${c.crossListingSource})` : ''}`}
                 >
                   {crossListings.length <= 3
                     ? `Cross-listed ${crossListings.join(' · ')}`
@@ -392,7 +392,7 @@ export function CourseCard({ course: c, placed, uses = [], shortUses = false, vi
                 </Tag>
               )}
               {c.notRecentlyOffered && <NotOfferedTag course={c} />}
-              {c.stub && <Tag tone="warn" title="Known only from the cluster listing; credits and terms not yet sourced.">unsourced</Tag>}
+              {c.stub && <Tag tone="warn" title="Known only from the cluster listing; credits and terms not yet sourced.">Unverified</Tag>}
               {/* One chip per distinct rule. Department-ordering fires once per
                   course pair, so an unfiltered map stacked four identical amber
                   chips on a single card. */}
@@ -421,8 +421,8 @@ export function CourseCard({ course: c, placed, uses = [], shortUses = false, vi
           <IconButton
             icon={meta?.locked ? 'lock' : 'unlock'}
             label={meta?.locked
-              ? `${c.id} is locked — regenerate will not touch it. Unlock.`
-              : `${c.id} is unlocked — regenerate may replace it. Lock.`}
+              ? `${c.id} is locked, so regenerate will not touch it. Unlock.`
+              : `${c.id} is unlocked, so regenerate may replace it. Lock.`}
             onClick={onToggleLock}
             aria-pressed={!!meta?.locked}
             className={meta?.locked ? 'text-accent' : 'reveal-on-hover group-hover/course:opacity-100 group-focus-within/course:opacity-100 text-ink-3'}
