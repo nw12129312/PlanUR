@@ -125,6 +125,16 @@ export function gpaFor(plan, data, courseIds) {
   };
 }
 
+// Semesters up to the last one holding a completed or in-progress course are
+// history: auto-generate starts filling after them.
+export function firstOpenSemesterIndex(plan) {
+  let last = -1;
+  (plan.semesters || []).forEach((s, i) => {
+    if (s.courseIds.some((cid) => getCourseStatus(plan, cid) !== 'planned')) last = i;
+  });
+  return last + 1;
+}
+
 export function semesterCourseIds(plan) {
   return (plan.semesters || []).flatMap((s) => s.courseIds);
 }

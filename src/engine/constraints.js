@@ -10,9 +10,14 @@ import {
 import { coversCourse, expandPlacedSet, familyKey } from './crossList.js';
 import { notRecentlyOfferedMessage } from './offering.js';
 import {
-  MIN_CUMULATIVE_GPA, cumulativeGpa, earnsNoCredit, formatGpa, getCourseGrade, programGpa,
-  semesterCourseIds,
+  MIN_CUMULATIVE_GPA, cumulativeGpa, earnsNoCredit, formatGpa, getCourseGrade, getCourseStatus,
+  programGpa, semesterCourseIds,
 } from './grades.js';
+
+// A course already completed or in progress is on the record: the registrar
+// let the student take it then, so scheduling checks (prerequisite order,
+// offering term, load) don't second-guess it.
+const taken = (plan, cid) => getCourseStatus(plan, cid) !== 'planned';
 
 const v = (ruleId, severity, message, at = {}) => ({ ruleId, severity, message, ...at });
 
@@ -37,6 +42,7 @@ export function checkPrerequisites(plan, data) {
       const c = ctx.course(cid);
       if (!c || seen.has(cid)) continue;
       seen.add(cid);
+      if (taken(plan, cid)) continue;
       for (const orGroup of c.prereqs || []) {
         if (orGroup.some((p) => entrySatisfied(p, fam))) continue;
         const semSet = new Set(sem.courseIds);
@@ -65,7 +71,7 @@ export function checkOfferingSemester(plan, data) {
   for (const sem of plan.semesters) {
     for (const cid of sem.courseIds) {
       const c = ctx.course(cid);
-      if (!c) continue;
+      if (!c || taken(plan, cid)) continue;
       if (c.notRecentlyOffered) {
         out.push(v('OFFERING_INACTIVE', 'warning',
           notRecentlyOfferedMessage(c),
@@ -92,6 +98,7 @@ export function checkCreditLoad(plan, data, max = 18, min = 12) {
   const out = [];
   for (const sem of plan.semesters) {
     if (!sem.courseIds.length) continue;
+    if (sem.courseIds.every((cid) => taken(plan, cid))) continue;
     const credits = sem.courseIds.reduce((a, cid) => a + (ctx.course(cid)?.credits ?? 4), 0);
     if (credits > max) {
       out.push(v('LOAD_MAX', 'warning',
