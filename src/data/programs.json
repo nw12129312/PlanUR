@@ -2007,7 +2007,7 @@
    "max100Level": null
   },
   "notes": [
-   "The Goergen Institute page lists the BA and BS together; this entry encodes the shared requirements. Any BS-only additions beyond these are NOT captured - confirm with gids-undergrad@rochester.edu.",
+   "The Goergen Institute page lists the BA and BS together. The BS adds the supplementary courses (MATH 201, MATH 203 and one advanced CSC/DSCC course); the BA (major-dsc-ba) is otherwise identical.",
    "Prerequisite courses must be complete or in progress before declaring the major, and cannot be taken Satisfactory/Fail. They may be satisfied by AP credit or by testing.",
    "The DSCC core courses are cross-listed with computer science: DSCC/CSC 242, DSCC/CSC 240, DSCC/CSC 261.",
    "One core option is a PAIR - STAT 216 together with either STAT 217 or STAT 226W - rather than a single course. Both routes are modeled: the one-course DSCC 265 path or the two-course STAT path.",
@@ -2138,6 +2138,39 @@
      ]
     },
     "sourceQuote": "Plus ONE of the following: DSCC 201: Tools for Data Science; DSCC 275: Time Series Analysis & Forecasting in Data Science; CSC 282: Design and Analysis of Efficient Algorithms"
+   },
+   {
+    "id": "bs-supplementary",
+    "label": "BS supplementary: probability and mathematical statistics",
+    "rule": {
+     "type": "all_of",
+     "courses": [
+      "MATH 201",
+      "MATH 203"
+     ]
+    },
+    "sourceQuote": "Only Bachelor of Science (BS) students are required to take supplementary courses. BS students must take BOTH: MATH 201: Introduction to Probability; MATH 203: Introduction to Mathematical Statistics"
+   },
+   {
+    "id": "bs-supplementary-elective",
+    "label": "BS supplementary: one advanced CSC/DSCC course",
+    "rule": {
+     "type": "n_of",
+     "n": 1,
+     "options": [
+      "CSC 244",
+      "CSC 245",
+      "CSC 246",
+      "CSC 247",
+      "CSC 248",
+      "CSC 249",
+      "CSC 252",
+      "CSC 282",
+      "DSCC 201",
+      "DSCC 275"
+     ]
+    },
+    "sourceQuote": "Plus ONE of the following: CSC 244; CSC 245: Deep Learning; CSC 246: Machine Learning; CSC 247: Natural Language Processing; CSC 248; CSC 249: Machine Vision; CSC 252: Computer Organization; CSC 282; DSCC 201: Tools for Data Science; DSCC 275: Time Series Analysis and Forecasting in Data Science"
    },
    {
     "id": "concentration",
@@ -12586,6 +12619,160 @@
   "upperLevelWriting": null
  },
  {
+  "id": "major-bus-ba",
+  "type": "major",
+  "name": "Business",
+  "degree": "BA",
+  "school": "simon",
+  "division": "social-sciences",
+  "departments": [
+   "BUS",
+   "ACC",
+   "FIN",
+   "MKT",
+   "CIS",
+   "OPS",
+   "STR",
+   "ENT"
+  ],
+  "status": "ACTIVE",
+  "sourceUrl": "https://www.sas.rochester.edu/bsb/undergraduate/ba-degree.html",
+  "sourcedOn": "2026-12-06",
+  "snapshot": "data-src/pages/bsb/bsb_undergraduate_ba-degree.html",
+  "clustersRequired": 2,
+  "allowedClusterDivisions": [
+   "humanities",
+   "natural-sciences"
+  ],
+  "totalCreditsOverride": null,
+  "overlapCapOverride": null,
+  "programChecks": {
+   "totalCourses": 12,
+   "minFromDepts": null,
+   "max100Level": null
+  },
+  "notes": [
+   "The BA must be paired with a second major (BA, BS or BM). The planner does not enforce this; add the second major yourself.",
+   "Twelve courses: nine core plus three approved electives, after pre-major calculus and statistics. Pre-major courses are not subject to the overlap policy, and AP/IB credit is accepted for them.",
+   "Completing the required coursework satisfies the upper-level writing requirement.",
+   "This entry encodes the NEW curriculum, effective Fall 2026. Students with an intended or declared business major before Fall 2026 may request the old curriculum (statistics in the core, no BUS 103, CIS 220 or OPS 221); students graduating on or before 31 August 2026 must use the old curriculum. The old curriculum is not modeled.",
+   "STR 203 is cross-listed as ECON 214; STR 241 as ECON 241."
+  ],
+  "requirementGroups": [
+   {
+    "id": "premajor-calc",
+    "label": "Pre-major calculus",
+    "rule": {
+     "type": "sequence_one_of",
+     "sequences": [
+      [
+       "MATH 141",
+       "MATH 142"
+      ],
+      [
+       "MATH 161"
+      ],
+      [
+       "MATH 171"
+      ]
+     ]
+    },
+    "sourceQuote": "One of the following calculus courses or its equivalent: MATH 141-142: Calculus I and Calculus II; MATH 161: Calculus IA; MATH 171: Honors Calculus I"
+   },
+   {
+    "id": "premajor-stat",
+    "label": "Pre-major statistics",
+    "rule": {
+     "type": "n_of",
+     "n": 1,
+     "options": [
+      "STAT 180",
+      "STAT 190",
+      "ECON 230",
+      "MATH 203",
+      "STAT 216",
+      "PSCI 200",
+      "PSCI 205"
+     ]
+    },
+    "sourceQuote": "Plus one of the following statistics courses: STAT 180; STAT 190; ECON 230; MATH 203; STAT 216; PSCI 200; PSCI 205"
+   },
+   {
+    "id": "core",
+    "label": "Business core (9)",
+    "rule": {
+     "type": "all_of",
+     "courses": [
+      "ECON 108",
+      "ECON 207",
+      "ACC 201",
+      "BUS 103",
+      "FIN 205",
+      "MKT 203",
+      "CIS 220",
+      "OPS 221",
+      "STR 203"
+     ]
+    },
+    "sourceQuote": "ECON 108; ECON 207; ACC 201; BUS 103: Business Communication; FIN 205; MKT 203; CIS 220; OPS 221: Operations Management; STR 203/ECON 214: Economics of Strategy and Organization"
+   },
+   {
+    "id": "electives",
+    "label": "Business electives (3)",
+    "rule": {
+     "type": "n_of",
+     "n": 3,
+     "options": [
+      "ACC 221",
+      "ACC 222",
+      "ACC 224",
+      "ACC 225",
+      "ACC 226",
+      "ACC 227",
+      "ACC 228",
+      "BUS 118",
+      "BUS 201",
+      "BUS 217",
+      "BUS 219",
+      "BUS 389",
+      "CIS 191",
+      "CIS 211",
+      "CIS 240",
+      "CIS 242",
+      "CIS 245",
+      "CIS 278",
+      "CIS 279",
+      "ECON 209",
+      "ENT 101",
+      "ENT 223",
+      "ENT 227",
+      "ENT 230",
+      "FIN 206",
+      "FIN 213",
+      "FIN 233",
+      "FIN 241",
+      "FIN 242",
+      "FIN 244",
+      "FIN 246",
+      "LAW 205",
+      "LAW 250",
+      "MKT 212",
+      "MKT 213",
+      "MKT 233",
+      "MKT 235",
+      "MKT 237",
+      "PSCI 238",
+      "PSCI 244",
+      "STR 221",
+      "STR 241"
+     ]
+    },
+    "sourceQuote": "Choose three of the following courses: ACC 221 ... STR 241/ECON 241: Pricing Strategy"
+   }
+  ],
+  "upperLevelWriting": null
+ },
+ {
   "id": "major-bus-bs",
   "type": "major",
   "name": "Business",
@@ -14453,6 +14640,334 @@
   }
  },
  {
+  "id": "major-dsc-ba",
+  "type": "major",
+  "name": "Data Science",
+  "degree": "BA",
+  "school": "hajim",
+  "division": "natural-sciences",
+  "departments": [
+   "DSCC"
+  ],
+  "status": "ACTIVE",
+  "sourceUrl": "https://www.hajim.rochester.edu/dsc/undergraduate/major.html",
+  "sourcedOn": "2026-12-06",
+  "snapshot": "data-src/pages/dsc/dsc_undergraduate_major.html",
+  "clustersRequired": 2,
+  "allowedClusterDivisions": [
+   "humanities",
+   "social-sciences"
+  ],
+  "totalCreditsOverride": null,
+  "overlapCapOverride": null,
+  "programChecks": {
+   "totalCourses": null,
+   "minFromDepts": null,
+   "max100Level": null
+  },
+  "notes": [
+   "The Goergen Institute page lists the BA and BS together. The BA is the shared requirements without the BS-only supplementary courses (MATH 201, MATH 203 and one advanced CSC/DSCC course).",
+   "Prerequisite courses must be complete or in progress before declaring the major, and cannot be taken Satisfactory/Fail. They may be satisfied by AP credit or by testing.",
+   "The DSCC core courses are cross-listed with computer science: DSCC/CSC 242, DSCC/CSC 240, DSCC/CSC 261.",
+   "One core option is a PAIR - STAT 216 together with either STAT 217 or STAT 226W - rather than a single course. Both routes are modeled: the one-course DSCC 265 path or the two-course STAT path.",
+   "STAT 190 replaces the former DSCC/CSC/STAT 262 and STAT 213; STAT 180 replaces the former STAT 212.",
+   "Each concentration (application area) requires three courses from one of ten lists on the Goergen Institute BA/BS page. The audit picker records the area and fills from that list. Some areas have internal BOTH/ONE-OF structure that the planner approximates as three courses from the union."
+  ],
+  "requirementGroups": [
+   {
+    "id": "prereq-discrete",
+    "label": "Prerequisite: discrete mathematics",
+    "rule": {
+     "type": "n_of",
+     "n": 1,
+     "options": [
+      "MATH 150",
+      "MATH 150A"
+     ]
+    },
+    "sourceQuote": "MATH 150: Discrete Mathematics OR MATH 150A: Discrete Math Module for MATH171"
+   },
+   {
+    "id": "prereq-programming",
+    "label": "Prerequisite: programming",
+    "rule": {
+     "type": "all_of",
+     "courses": [
+      "CSC 171",
+      "CSC 172"
+     ]
+    },
+    "sourceQuote": "CSC 171: Intro to Computer Science; CSC 172: Data Structures and Algorithms"
+   },
+   {
+    "id": "prereq-calc",
+    "label": "Prerequisite: calculus sequence",
+    "rule": {
+     "type": "sequence_one_of",
+     "sequences": [
+      [
+       "MATH 161",
+       "MATH 162"
+      ],
+      [
+       "MATH 141",
+       "MATH 142",
+       "MATH 143"
+      ],
+      [
+       "MATH 171",
+       "MATH 172"
+      ]
+     ]
+    },
+    "sourceQuote": "Students must also complete ONE of the following sequences: MATH 161 and MATH 162; MATH 141, MATH 142, and MATH 143; MATH 171 and MATH 172"
+   },
+   {
+    "id": "core",
+    "label": "Core data science courses",
+    "rule": {
+     "type": "all_of",
+     "courses": [
+      "DSCC 242",
+      "DSCC 240",
+      "DSCC 261",
+      "DSCC 383W"
+     ]
+    },
+    "sourceQuote": "ALL OF THE FOLLOWING: DSCC/CSC 242: Introduction to Artificial Intelligence; DSCC/CSC 240: Data Mining; DSCC/CSC 261: Database Systems; DSCC 383W: Data Science Capstone"
+   },
+   {
+    "id": "linear-algebra",
+    "label": "Linear algebra",
+    "rule": {
+     "type": "n_of",
+     "n": 1,
+     "options": [
+      "MATH 165",
+      "MATH 173"
+     ]
+    },
+    "sourceQuote": "Plus ONE of the following: MATH 165: Linear Algebra with Differential Equations; MATH 173: Calculus III (Honors)"
+   },
+   {
+    "id": "statistics",
+    "label": "Introductory statistics",
+    "rule": {
+     "type": "n_of",
+     "n": 1,
+     "options": [
+      "STAT 190",
+      "STAT 180"
+     ]
+    },
+    "sourceQuote": "Plus ONE of the following: STAT 190: Introduction to Statistical Methodology; STAT 180: Introduction to Applied Statistical Methodology"
+   },
+   {
+    "id": "machine-learning",
+    "label": "Statistical machine learning",
+    "rule": {
+     "type": "sequence_one_of",
+     "sequences": [
+      [
+       "DSCC 265"
+      ],
+      [
+       "STAT 216",
+       "STAT 217"
+      ],
+      [
+       "STAT 216",
+       "STAT 226W"
+      ]
+     ]
+    },
+    "sourceQuote": "Plus ONE of the following: DSCC 265: Introduction to Statistical Machine Learning; Both STAT 216: Intermediate Statistical Methodology and STAT 217: Advanced Statistical Methodology OR STAT 226W: Linear Models",
+    "note": "The STAT route is a PAIR: STAT 216 plus either STAT 217 or STAT 226W. STAT 216 alone does not satisfy this requirement. NEEDS VERIFICATION: the page's \"Both STAT 216 and STAT 217 OR STAT 226W\" is read here as STAT 216 + (STAT 217 or STAT 226W); if STAT 226W alone also counts, confirm with gids-undergrad@rochester.edu."
+   },
+   {
+    "id": "tools",
+    "label": "Tools, time series, or algorithms",
+    "rule": {
+     "type": "n_of",
+     "n": 1,
+     "options": [
+      "DSCC 201",
+      "DSCC 275",
+      "CSC 282"
+     ]
+    },
+    "sourceQuote": "Plus ONE of the following: DSCC 201: Tools for Data Science; DSCC 275: Time Series Analysis & Forecasting in Data Science; CSC 282: Design and Analysis of Efficient Algorithms"
+   },
+   {
+    "id": "concentration",
+    "label": "Concentration / application area (3)",
+    "rule": {
+     "type": "track_n_of",
+     "n": 3,
+     "tracks": {
+      "Artificial Intelligence": [
+       "CSC 277",
+       "CSC 290",
+       "CSC 245",
+       "CSC 246",
+       "CSC 247",
+       "CSC 249"
+      ],
+      "Biology": [
+       "BIOL 110",
+       "BIOL 110L",
+       "BIOL 112",
+       "BIOL 112L",
+       "BIOL 111",
+       "BIOL 111L",
+       "BIOL 113",
+       "BIOL 113L",
+       "BIOL 190",
+       "BIOL 198",
+       "BIOL 205",
+       "BIOL 205W",
+       "BIOL 206",
+       "BIOL 206W",
+       "BIOL 253",
+       "BIOL 253W",
+       "BIOL 265",
+       "BIOL 265W"
+      ],
+      "Biomedical Signals and Imaging": [
+       "BME 101",
+       "BME 210",
+       "BME 230",
+       "BME 253",
+       "BME 274",
+       "CSC 249"
+      ],
+      "Brain and Cognitive Sciences": [
+       "BCSC 151",
+       "BCSC 152",
+       "BCSC 153",
+       "BCSC 221",
+       "BCSC 229",
+       "BCSC 244",
+       "BCSC 245",
+       "BCSC 265",
+       "BCSC 247"
+      ],
+      "Computer Science, Statistics, and Mathematics": [
+       "CSC 229",
+       "CSC 245",
+       "CSC 246",
+       "CSC 247",
+       "CSC 248",
+       "CSC 249",
+       "CSC 254",
+       "CSC 252",
+       "CSC 253",
+       "CSC 256",
+       "CSC 258",
+       "CSC 263",
+       "CSC 280",
+       "CSC 282",
+       "CSC 298",
+       "DSCC 201",
+       "DSCC 202",
+       "DSCC 210",
+       "DSCC 275",
+       "MATH 201",
+       "MATH 202",
+       "MATH 203",
+       "MATH 208",
+       "MATH 215",
+       "MATH 218",
+       "MATH 230",
+       "MATH 233",
+       "STAT 221W"
+      ],
+      "Earth and Environmental Science": [
+       "EESC 101",
+       "EESC 103",
+       "EESC 105",
+       "EESC 211",
+       "EESC 211W",
+       "EESC 212",
+       "EESC 218",
+       "EESC 233",
+       "EESC 234",
+       "EESC 235",
+       "EESC 236",
+       "EESC 251"
+      ],
+      "Linguistics": [
+       "LING 110",
+       "LING 210",
+       "LING 220",
+       "LING 224",
+       "LING 225",
+       "LING 247",
+       "CSC 247",
+       "LING 248",
+       "CSC 248",
+       "LING 250",
+       "LING 268",
+       "LING 281"
+      ],
+      "Physics": [
+       "MATH 281",
+       "PHYS 237",
+       "PHYS 227",
+       "PHYS 235W",
+       "PHYS 373"
+      ],
+      "Economics and Business": [
+       "ECON 207",
+       "ECON 209",
+       "ECON 214",
+       "ECON 217",
+       "ECON 217W",
+       "ECON 231W",
+       "ECON 288",
+       "ECON 288W",
+       "PSCI 288",
+       "ACC 201",
+       "CIS 220",
+       "CIS 240",
+       "CIS 242",
+       "MATH 210",
+       "MKT 203"
+      ],
+      "Political Science": [
+       "PSCI 107",
+       "PSCI 200",
+       "PSCI 205",
+       "PSCI 248",
+       "PSCI 270",
+       "INTR 270",
+       "PSCI 278",
+       "INTR 278",
+       "PSCI 281",
+       "PSCI 287",
+       "PSCI 288",
+       "ECON 288",
+       "ECON 288W"
+      ]
+     }
+    },
+    "sourceQuote": "Students can choose from one of the following concentrations (application areas): Artificial Intelligence (AI); Biology; Biomedical signals and imaging; Brain and cognitive sciences; Computer science, statistics, and mathematics; Earth and environmental science; Linguistics; Physics; Economics and business; Political science. Each concentration requires students to take three courses.",
+    "note": "Course lists are copied from the BA/BS requirements page, but this rule can only check \"any three from the area's list\" - it cannot enforce an area's internal structure, so CHECK THESE BY HAND. Artificial Intelligence requires BOTH CSC 277 and CSC 290, plus one of CSC 245/246/247/249 (or another AI-related CSC/DSCC course with the program director's permission, which cannot be listed here). Biomedical Signals and Imaging requires BOTH BME 101 and BME 210, plus one of BME 230/253/274 or CSC 249. Linguistics REQUIRES LING 110, plus one of LING 210/220/224/225, plus one of LING 247/248/250/268/281. Biology takes one or two intro courses (BIOL 110/112, BIOL 111/113) plus one or two advanced. Earth and Environmental Science allows at most two of EESC 101/103/105 and at most two from the advanced list. Two further gaps: the Computer Science, Statistics, and Mathematics area excludes courses used for the BS supplementary requirement (which includes MATH 201 and MATH 203, both on this list), and the Economics and Business bullet \"ECON 214 ... OR ECON 217/217W\" can still be counted more than once, because linking a W variant to its non-W sibling would wrongly let the non-W course satisfy upper-level-writing filters. The PSCI 270 / INTR 270 and LING 248 / CSC 248 bullets are cross-linked in the catalog and do count once."
+   }
+  ],
+  "upperLevelWriting": {
+   "label": "Data Science Capstone (DSCC 383W)",
+   "rule": {
+    "type": "all_of",
+    "courses": [
+     "DSCC 383W"
+    ]
+   },
+   "sourceQuote": "DSCC 383W: Data Science Capstone (typically taken fall or spring of senior year)",
+   "note": "NEEDS VERIFICATION: the page states no explicit ULW policy; DSCC 383W is the major's only W-designated course."
+  }
+ },
+ {
   "type": "major",
   "degree": "BA",
   "school": "sas",
@@ -14579,6 +15094,183 @@
    }
   ],
   "upperLevelWriting": null
+ },
+ {
+  "id": "major-econ-bs",
+  "type": "major",
+  "name": "Economics",
+  "degree": "BS",
+  "school": "sas",
+  "division": "social-sciences",
+  "departments": [
+   "ECON"
+  ],
+  "status": "ACTIVE",
+  "sourceUrl": "https://www.sas.rochester.edu/eco/undergraduate/major.html#bs",
+  "sourcedOn": "2026-12-06",
+  "clustersRequired": 2,
+  "allowedClusterDivisions": [
+   "humanities",
+   "natural-sciences"
+  ],
+  "totalCreditsOverride": null,
+  "overlapCapOverride": null,
+  "programChecks": {
+   "totalCourses": null,
+   "minFromDepts": null,
+   "max100Level": null
+  },
+  "notes": [
+   "New degree from Fall 2026; the department page lists a BA in Economics, a BS in Economics and a BS in Financial Economics.",
+   "Declaration: C average or better in at least three of ECON 108/207/209/230 (or 232, depending on the major)/one semester of calculus; no pass/fail credit toward the major.",
+   "ECON 108 cannot be taken after ECON 207; ECON 207H is accepted for ECON 207.",
+   "Five economics electives, at least two from the department's BS list (ECON 208W, 219, 220W, 233W, 234, 269, 270, 271, 288, 289/389). One of the five must be taken for W credit.",
+   "Electives: no pass/fail; ECON 394 and ECON 230 cannot count; graduate (400-level) courses count with instructor permission.",
+   "Overlap: no more than 3 courses with a second major, 2 with a minor, 1 with a cluster; the calculus requirement and ECON 230 are overlap-exempt.",
+   "ECON 269 (International Trade) is named on the page but was not in the harvested terms, so it appears as a flagged stub."
+  ],
+  "requirementGroups": [
+   {
+    "id": "calculus",
+    "label": "Pre-major: calculus sequence",
+    "rule": {
+     "type": "sequence_one_of",
+     "sequences": [
+      [
+       "MATH 141",
+       "MATH 142",
+       "MATH 143"
+      ],
+      [
+       "MATH 161",
+       "MATH 162"
+      ],
+      [
+       "MATH 171",
+       "MATH 172"
+      ]
+     ]
+    },
+    "sourceQuote": "One of the following calculus sequences: MATH 141, 142, 143; MATH 161, 162; MATH 171, 172"
+   },
+   {
+    "id": "core",
+    "label": "Economics core",
+    "rule": {
+     "type": "all_of",
+     "courses": [
+      "ECON 108",
+      "ECON 207",
+      "ECON 209",
+      "ECON 231W"
+     ]
+    },
+    "sourceQuote": "ECON 108: Principles of Economics; ECON 207: Intermediate Microeconomics (or ECON 207H); ECON 209: Intermediate Macroeconomics; ECON 230: Economic Statistics; ECON 231W: Econometrics"
+   },
+   {
+    "id": "stat",
+    "label": "Statistics (ECON 230 or substitute)",
+    "rule": {
+     "type": "n_of",
+     "n": 1,
+     "options": [
+      "ECON 230",
+      "STAT 190",
+      "MATH 203",
+      "DSCC 262"
+     ]
+    },
+    "sourceQuote": "The following can be used to substitute for ECON 230: STAT 190: Elements of Probability, Math Statistics, MATH 203: Introduction to Mathematical Statistics, or DSCC 262 Computational Introduction to Statistics."
+   },
+   {
+    "id": "electives-list",
+    "label": "Economics electives from the BS list (2)",
+    "rule": {
+     "type": "n_of",
+     "n": 2,
+     "options": [
+      "ECON 208W",
+      "ECON 219",
+      "ECON 220W",
+      "ECON 233W",
+      "ECON 269",
+      "ECON 270",
+      "ECON 271",
+      "ECON 234",
+      "ECON 288",
+      "ECON 289W",
+      "ECON 389W"
+     ]
+    },
+    "sourceQuote": "Five economics electives, two of which must be from the following list: ECON 208W; ECON 219; ECON 220W; ECON 233W; ECON 269; ECON 270; ECON 271; ECON 234; ECON 288; ECON 289/389: Junior/Senior Seminar"
+   },
+   {
+    "id": "electives",
+    "label": "Other economics electives (3)",
+    "rule": {
+     "type": "n_from_filter",
+     "n": 3,
+     "filter": {
+      "depts": [
+       "ECON"
+      ],
+      "minNumber": 200,
+      "maxNumber": 399,
+      "exclude": [
+       "ECON 207",
+       "ECON 209",
+       "ECON 230",
+       "ECON 231W",
+       "ECON 394"
+      ]
+     }
+    },
+    "sourceQuote": "Five economics electives, two of which must be from the following list",
+    "note": "Graduate 400-level courses can also count (not matched by this filter)."
+   },
+   {
+    "id": "allied",
+    "label": "Allied field (2 courses, same field)",
+    "rule": {
+     "type": "n_from_filter",
+     "n": 2,
+     "filter": {
+      "depts": [
+       "CSC",
+       "DSCC",
+       "EESC",
+       "HIST",
+       "MATH",
+       "PSCI",
+       "INTR",
+       "PSYC",
+       "STAT",
+       "PHLT"
+      ],
+      "minNumber": 200,
+      "maxNumber": 399
+     }
+    },
+    "sourceQuote": "Students are required to complete two 200-level (or above) courses in the same allied-field. ... Acceptable allied fields: Computer science; Data science; Environmental science or environmental studies; Health policy; History; Mathematics or applied mathematics; Political science; Psychology; Statistics; Undergraduate business program courses",
+    "note": "NEEDS nuance: the same-field constraint (and the business-program option) is not auto-enforced; cross-field pairs require a department petition."
+   }
+  ],
+  "upperLevelWriting": {
+   "label": "ECON 231W plus one economics elective taken for W credit",
+   "rule": {
+    "type": "n_from_filter",
+    "n": 2,
+    "filter": {
+     "depts": [
+      "ECON"
+     ],
+     "minNumber": 200,
+     "maxNumber": 399,
+     "wOnly": true
+    }
+   },
+   "sourceQuote": "ECON 231W: Econometrics ... One of the five economics electives must be taken for W credit."
+  }
  },
  {
   "type": "major",
@@ -17958,6 +18650,182 @@
     "Audio and Music Engineering",
     "Conducting"
    ]
+  }
+ },
+ {
+  "id": "major-pasa-ba",
+  "type": "major",
+  "name": "Physics and Astronomy",
+  "degree": "BA",
+  "school": "sas",
+  "division": "natural-sciences",
+  "departments": [
+   "PHYS",
+   "ASTR"
+  ],
+  "status": "ACTIVE",
+  "sourceUrl": "https://www.sas.rochester.edu/pas/undergraduate/BA-physics-astronomy.html",
+  "sourcedOn": "2026-12-06",
+  "snapshot": "data-src/pages/pas/pas_undergraduate_BA-physics-astronomy.html",
+  "clustersRequired": 2,
+  "allowedClusterDivisions": [
+   "humanities",
+   "social-sciences"
+  ],
+  "totalCreditsOverride": null,
+  "overlapCapOverride": null,
+  "minMajorGPA": 2.0,
+  "programChecks": {
+   "totalCourses": null,
+   "minFromDepts": null,
+   "max100Level": null
+  },
+  "notes": [
+   "The department page writes PHY / AST / MTH; the registrar catalog uses PHYS / ASTR / MATH, the form used here.",
+   "The BA is the broader degree, suited to double majors; students preparing for graduate school should consider the BS.",
+   "PHYS 141-143 (honors) are encouraged. ASTR 111 in the first year and ASTR 142 in the sophomore year are strongly recommended but not required.",
+   "At least a 2.0 (C) average in astronomy, physics and mathematics courses must be maintained. Courses must be approved by the undergraduate astronomy advisor.",
+   "Graduate-level courses generally cannot be substituted for undergraduate core requirements."
+  ],
+  "requirementGroups": [
+   {
+    "id": "precon-calc",
+    "label": "Pre-concentration: calculus sequence",
+    "rule": {
+     "type": "sequence_one_of",
+     "sequences": [
+      [
+       "MATH 161",
+       "MATH 162",
+       "MATH 164",
+       "MATH 165"
+      ],
+      [
+       "MATH 171",
+       "MATH 172",
+       "MATH 173",
+       "MATH 174"
+      ]
+     ]
+    },
+    "sourceQuote": "One of the following calculus sequences: MTH 161, 162, 164, and 165; MTH 171, 172, 173, and 174"
+   },
+   {
+    "id": "precon-physics",
+    "label": "Pre-concentration: introductory physics (3)",
+    "rule": {
+     "type": "sequence_one_of",
+     "sequences": [
+      [
+       "PHYS 121",
+       "PHYS 122",
+       "PHYS 123"
+      ],
+      [
+       "PHYS 141",
+       "PHYS 142",
+       "PHYS 143"
+      ]
+     ]
+    },
+    "sourceQuote": "Three introductory physics courses: PHY 121 or PHY 141; PHY 122 or PHY 142; PHY 123 or PHY 143"
+   },
+   {
+    "id": "astro-core",
+    "label": "Astronomy and relativity courses (2)",
+    "rule": {
+     "type": "n_of",
+     "n": 2,
+     "options": [
+      "PHYS 231",
+      "ASTR 232",
+      "ASTR 233",
+      "ASTR 241",
+      "ASTR 242",
+      "ASTR 243",
+      "ASTR 244W",
+      "ASTR 265"
+     ]
+    },
+    "sourceQuote": "Two of the following: PHY 231: Gravitation and General Relativity; AST 232; AST 233; AST 241; AST 242; AST 243; AST 244W: Observational Astronomy; AST 265: Physics of Planetary Interiors"
+   },
+   {
+    "id": "physics-core",
+    "label": "Core physics courses (2)",
+    "rule": {
+     "type": "n_of",
+     "n": 2,
+     "options": [
+      "PHYS 217",
+      "PHYS 227",
+      "PHYS 235W",
+      "PHYS 237"
+     ]
+    },
+    "sourceQuote": "Three other 200-level physics or astronomy courses, two of which must be from the following: PHY 217; PHY 227; PHY 235W; PHY 237"
+   },
+   {
+    "id": "phys-astr-elective",
+    "label": "One more 200-level physics or astronomy course",
+    "rule": {
+     "type": "n_from_filter",
+     "n": 1,
+     "filter": {
+      "depts": [
+       "PHYS",
+       "ASTR"
+      ],
+      "minNumber": 200,
+      "maxNumber": 399,
+      "minCredits": 4
+     }
+    },
+    "sourceQuote": "Three other 200-level physics or astronomy courses, two of which must be from the following"
+   },
+   {
+    "id": "technical-electives",
+    "label": "Two additional 200-level technical courses",
+    "rule": {
+     "type": "n_from_filter",
+     "n": 2,
+     "filter": {
+      "depts": [
+       "PHYS",
+       "ASTR",
+       "MATH",
+       "CHEM",
+       "BIOL",
+       "EESC",
+       "OPT",
+       "ME",
+       "ECE",
+       "BME",
+       "CHE",
+       "CSC"
+      ],
+      "minNumber": 200,
+      "maxNumber": 399,
+      "minCredits": 4
+     }
+    },
+    "sourceQuote": "Two additional 200-level technical courses in: Physics; Mathematics; Another science or engineering"
+   }
+  ],
+  "upperLevelWriting": {
+   "label": "Upper-level writing within the major",
+   "rule": {
+    "type": "n_of",
+    "n": 2,
+    "options": [
+     "PHYS 235W",
+     "PHYS 243W",
+     "PHYS 245W",
+     "ASTR 244W",
+     "ASTR 393W"
+    ]
+   },
+   "sourceQuote": "PHY 235W; PHY 243W; PHY 245W; AST 244W: Observational Astronomy; AST 393W: Senior Thesis",
+   "note": "NEEDS VERIFICATION: the page states no explicit ULW policy; modeled on the major's W-designated courses, as for the BS."
   }
  },
  {

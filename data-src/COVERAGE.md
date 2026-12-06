@@ -1,6 +1,6 @@
-# Program data coverage — 2026-08-15
+# Program data coverage — 2026-12-06
 
-**182 / 183 programs ACTIVE** · catalog: 4498 courses (1316 stubs) · 466 requirement pages snapshotted across 53 departments
+**186 / 187 programs ACTIVE** · catalog: 6178 courses (702 stubs) · 466 requirement pages snapshotted across 53 departments
 
 | Program | Type | Status | Snapshots |
 |---|---|---|---|
@@ -26,6 +26,7 @@
 | Black Studies (BA) | major | ACTIVE | no snapshot dir |
 | Brain and Cognitive Sciences (BA) | major | ACTIVE | 14 pages (bcs) |
 | Brain and Cognitive Sciences (BS) | major | ACTIVE | 14 pages (bcs) |
+| Business (BA) | major | ACTIVE | no snapshot dir |
 | Business (BS) | major | ACTIVE | no snapshot dir |
 | Business: Accounting (BS) | major | ACTIVE | no snapshot dir |
 | Business: Business Analytics (BS) | major | ACTIVE | no snapshot dir |
@@ -45,10 +46,12 @@
 | Creative Expression and Performance (BA) | major | ACTIVE | no snapshot dir |
 | Dance Studies (BA) | major | ACTIVE | no snapshot dir |
 | Data Science (BS) | major | ACTIVE | 4 pages (dsc) |
+| Data Science (BA) | major | ACTIVE | 4 pages (dsc) |
 | Digital Media Studies (BA) | major | ACTIVE | no snapshot dir |
 | Earth, Environmental, and Planetary Sciences (BS) | major | ACTIVE | 12 pages (ees) |
 | East Asian Studies (BA) | major | ACTIVE | no snapshot dir |
 | Economics (BA) | major | ACTIVE | 8 pages (eco) |
+| Economics (BS) | major | ACTIVE | 8 pages (eco) |
 | Electrical and Computer Engineering (BS) | major | ACTIVE | 5 pages (ece) |
 | Engineering Science (BA) | major | ACTIVE | no snapshot dir |
 | Engineering and Applied Sciences (BS) | major | ACTIVE | 7 pages (me) |
@@ -86,6 +89,7 @@
 | Philosophy (BA) | major | ACTIVE | 7 pages (phl) |
 | Physics (BA) | major | ACTIVE | 10 pages (pas) |
 | Physics (BS) | major | ACTIVE | 10 pages (pas) |
+| Physics and Astronomy (BA) | major | ACTIVE | no snapshot dir |
 | Physics and Astronomy (BS) | major | ACTIVE | no snapshot dir |
 | Political Science (BA) | major | ACTIVE | 14 pages (psc) |
 | Political Science (BS) | major | ACTIVE | 14 pages (psc) |

@@ -1,0 +1,154 @@
+{
+  "id": "major-bus-ba",
+  "type": "major",
+  "name": "Business",
+  "degree": "BA",
+  "school": "simon",
+  "division": "social-sciences",
+  "departments": [
+    "BUS",
+    "ACC",
+    "FIN",
+    "MKT",
+    "CIS",
+    "OPS",
+    "STR",
+    "ENT"
+  ],
+  "status": "ACTIVE",
+  "sourceUrl": "https://www.sas.rochester.edu/bsb/undergraduate/ba-degree.html",
+  "sourcedOn": "2026-12-06",
+  "snapshot": "data-src/pages/bsb/bsb_undergraduate_ba-degree.html",
+  "clustersRequired": 2,
+  "allowedClusterDivisions": [
+    "humanities",
+    "natural-sciences"
+  ],
+  "totalCreditsOverride": null,
+  "overlapCapOverride": null,
+  "programChecks": {
+    "totalCourses": 12,
+    "minFromDepts": null,
+    "max100Level": null
+  },
+  "notes": [
+    "The BA must be paired with a second major (BA, BS or BM). The planner does not enforce this; add the second major yourself.",
+    "Twelve courses: nine core plus three approved electives, after pre-major calculus and statistics. Pre-major courses are not subject to the overlap policy, and AP/IB credit is accepted for them.",
+    "Completing the required coursework satisfies the upper-level writing requirement.",
+    "This entry encodes the NEW curriculum, effective Fall 2026. Students with an intended or declared business major before Fall 2026 may request the old curriculum (statistics in the core, no BUS 103, CIS 220 or OPS 221); students graduating on or before 31 August 2026 must use the old curriculum. The old curriculum is not modeled.",
+    "STR 203 is cross-listed as ECON 214; STR 241 as ECON 241."
+  ],
+  "requirementGroups": [
+    {
+      "id": "premajor-calc",
+      "label": "Pre-major calculus",
+      "rule": {
+        "type": "sequence_one_of",
+        "sequences": [
+          [
+            "MATH 141",
+            "MATH 142"
+          ],
+          [
+            "MATH 161"
+          ],
+          [
+            "MATH 171"
+          ]
+        ]
+      },
+      "sourceQuote": "One of the following calculus courses or its equivalent: MATH 141-142: Calculus I and Calculus II; MATH 161: Calculus IA; MATH 171: Honors Calculus I"
+    },
+    {
+      "id": "premajor-stat",
+      "label": "Pre-major statistics",
+      "rule": {
+        "type": "n_of",
+        "n": 1,
+        "options": [
+          "STAT 180",
+          "STAT 190",
+          "ECON 230",
+          "MATH 203",
+          "STAT 216",
+          "PSCI 200",
+          "PSCI 205"
+        ]
+      },
+      "sourceQuote": "Plus one of the following statistics courses: STAT 180; STAT 190; ECON 230; MATH 203; STAT 216; PSCI 200; PSCI 205"
+    },
+    {
+      "id": "core",
+      "label": "Business core (9)",
+      "rule": {
+        "type": "all_of",
+        "courses": [
+          "ECON 108",
+          "ECON 207",
+          "ACC 201",
+          "BUS 103",
+          "FIN 205",
+          "MKT 203",
+          "CIS 220",
+          "OPS 221",
+          "STR 203"
+        ]
+      },
+      "sourceQuote": "ECON 108; ECON 207; ACC 201; BUS 103: Business Communication; FIN 205; MKT 203; CIS 220; OPS 221: Operations Management; STR 203/ECON 214: Economics of Strategy and Organization"
+    },
+    {
+      "id": "electives",
+      "label": "Business electives (3)",
+      "rule": {
+        "type": "n_of",
+        "n": 3,
+        "options": [
+          "ACC 221",
+          "ACC 222",
+          "ACC 224",
+          "ACC 225",
+          "ACC 226",
+          "ACC 227",
+          "ACC 228",
+          "BUS 118",
+          "BUS 201",
+          "BUS 217",
+          "BUS 219",
+          "BUS 389",
+          "CIS 191",
+          "CIS 211",
+          "CIS 240",
+          "CIS 242",
+          "CIS 245",
+          "CIS 278",
+          "CIS 279",
+          "ECON 209",
+          "ENT 101",
+          "ENT 223",
+          "ENT 227",
+          "ENT 230",
+          "FIN 206",
+          "FIN 213",
+          "FIN 233",
+          "FIN 241",
+          "FIN 242",
+          "FIN 244",
+          "FIN 246",
+          "LAW 205",
+          "LAW 250",
+          "MKT 212",
+          "MKT 213",
+          "MKT 233",
+          "MKT 235",
+          "MKT 237",
+          "PSCI 238",
+          "PSCI 244",
+          "STR 221",
+          "STR 241"
+        ]
+      },
+      "sourceQuote": "Choose three of the following courses: ACC 221 ... STR 241/ECON 241: Pricing Strategy"
+    }
+  ],
+  "upperLevelWriting": null
+}

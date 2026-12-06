@@ -1,0 +1,177 @@
+{
+  "id": "major-econ-bs",
+  "type": "major",
+  "name": "Economics",
+  "degree": "BS",
+  "school": "sas",
+  "division": "social-sciences",
+  "departments": [
+    "ECON"
+  ],
+  "status": "ACTIVE",
+  "sourceUrl": "https://www.sas.rochester.edu/eco/undergraduate/major.html#bs",
+  "sourcedOn": "2026-12-06",
+  "clustersRequired": 2,
+  "allowedClusterDivisions": [
+    "humanities",
+    "natural-sciences"
+  ],
+  "totalCreditsOverride": null,
+  "overlapCapOverride": null,
+  "programChecks": {
+    "totalCourses": null,
+    "minFromDepts": null,
+    "max100Level": null
+  },
+  "notes": [
+    "New degree from Fall 2026; the department page lists a BA in Economics, a BS in Economics and a BS in Financial Economics.",
+    "Declaration: C average or better in at least three of ECON 108/207/209/230 (or 232, depending on the major)/one semester of calculus; no pass/fail credit toward the major.",
+    "ECON 108 cannot be taken after ECON 207; ECON 207H is accepted for ECON 207.",
+    "Five economics electives, at least two from the department's BS list (ECON 208W, 219, 220W, 233W, 234, 269, 270, 271, 288, 289/389). One of the five must be taken for W credit.",
+    "Electives: no pass/fail; ECON 394 and ECON 230 cannot count; graduate (400-level) courses count with instructor permission.",
+    "Overlap: no more than 3 courses with a second major, 2 with a minor, 1 with a cluster; the calculus requirement and ECON 230 are overlap-exempt.",
+    "ECON 269 (International Trade) is named on the page but was not in the harvested terms, so it appears as a flagged stub."
+  ],
+  "requirementGroups": [
+    {
+      "id": "calculus",
+      "label": "Pre-major: calculus sequence",
+      "rule": {
+        "type": "sequence_one_of",
+        "sequences": [
+          [
+            "MATH 141",
+            "MATH 142",
+            "MATH 143"
+          ],
+          [
+            "MATH 161",
+            "MATH 162"
+          ],
+          [
+            "MATH 171",
+            "MATH 172"
+          ]
+        ]
+      },
+      "sourceQuote": "One of the following calculus sequences: MATH 141, 142, 143; MATH 161, 162; MATH 171, 172"
+    },
+    {
+      "id": "core",
+      "label": "Economics core",
+      "rule": {
+        "type": "all_of",
+        "courses": [
+          "ECON 108",
+          "ECON 207",
+          "ECON 209",
+          "ECON 231W"
+        ]
+      },
+      "sourceQuote": "ECON 108: Principles of Economics; ECON 207: Intermediate Microeconomics (or ECON 207H); ECON 209: Intermediate Macroeconomics; ECON 230: Economic Statistics; ECON 231W: Econometrics"
+    },
+    {
+      "id": "stat",
+      "label": "Statistics (ECON 230 or substitute)",
+      "rule": {
+        "type": "n_of",
+        "n": 1,
+        "options": [
+          "ECON 230",
+          "STAT 190",
+          "MATH 203",
+          "DSCC 262"
+        ]
+      },
+      "sourceQuote": "The following can be used to substitute for ECON 230: STAT 190: Elements of Probability, Math Statistics, MATH 203: Introduction to Mathematical Statistics, or DSCC 262 Computational Introduction to Statistics."
+    },
+    {
+      "id": "electives-list",
+      "label": "Economics electives from the BS list (2)",
+      "rule": {
+        "type": "n_of",
+        "n": 2,
+        "options": [
+          "ECON 208W",
+          "ECON 219",
+          "ECON 220W",
+          "ECON 233W",
+          "ECON 269",
+          "ECON 270",
+          "ECON 271",
+          "ECON 234",
+          "ECON 288",
+          "ECON 289W",
+          "ECON 389W"
+        ]
+      },
+      "sourceQuote": "Five economics electives, two of which must be from the following list: ECON 208W; ECON 219; ECON 220W; ECON 233W; ECON 269; ECON 270; ECON 271; ECON 234; ECON 288; ECON 289/389: Junior/Senior Seminar"
+    },
+    {
+      "id": "electives",
+      "label": "Other economics electives (3)",
+      "rule": {
+        "type": "n_from_filter",
+        "n": 3,
+        "filter": {
+          "depts": [
+            "ECON"
+          ],
+          "minNumber": 200,
+          "maxNumber": 399,
+          "exclude": [
+            "ECON 207",
+            "ECON 209",
+            "ECON 230",
+            "ECON 231W",
+            "ECON 394"
+          ]
+        }
+      },
+      "sourceQuote": "Five economics electives, two of which must be from the following list",
+      "note": "Graduate 400-level courses can also count (not matched by this filter)."
+    },
+    {
+      "id": "allied",
+      "label": "Allied field (2 courses, same field)",
+      "rule": {
+        "type": "n_from_filter",
+        "n": 2,
+        "filter": {
+          "depts": [
+            "CSC",
+            "DSCC",
+            "EESC",
+            "HIST",
+            "MATH",
+            "PSCI",
+            "INTR",
+            "PSYC",
+            "STAT",
+            "PHLT"
+          ],
+          "minNumber": 200,
+          "maxNumber": 399
+        }
+      },
+      "sourceQuote": "Students are required to complete two 200-level (or above) courses in the same allied-field. ... Acceptable allied fields: Computer science; Data science; Environmental science or environmental studies; Health policy; History; Mathematics or applied mathematics; Political science; Psychology; Statistics; Undergraduate business program courses",
+      "note": "NEEDS nuance: the same-field constraint (and the business-program option) is not auto-enforced; cross-field pairs require a department petition."
+    }
+  ],
+  "upperLevelWriting": {
+    "label": "ECON 231W plus one economics elective taken for W credit",
+    "rule": {
+      "type": "n_from_filter",
+      "n": 2,
+      "filter": {
+        "depts": [
+          "ECON"
+        ],
+        "minNumber": 200,
+        "maxNumber": 399,
+        "wOnly": true
+      }
+    },
+    "sourceQuote": "ECON 231W: Econometrics ... One of the five economics electives must be taken for W credit."
+  }
+}

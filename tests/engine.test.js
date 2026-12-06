@@ -431,8 +431,8 @@ describe('in-major concentration pickers', () => {
   it('counts a cross-listed application-area pair once, not twice', () => {
     const area = (name, ids) => {
       let plan = planWith({
-        majorIds: ['major-dsc-bs'],
-        trackChoices: { 'major-dsc-bs': { concentration: name } },
+        majorIds: ['major-dsc-ba'],
+        trackChoices: { 'major-dsc-ba': { concentration: name } },
       });
       fill(plan, 0, ids.slice(0, 2));
       fill(plan, 1, ids.slice(2));
@@ -467,12 +467,12 @@ describe('switching a concentration drops the previous area\'s courses', () => {
 
   it('removes Data Science application-area courses that are not on the new list', () => {
     const plan = fill(planWith({
-      majorIds: ['major-dsc-bs'],
-      trackChoices: { 'major-dsc-bs': { concentration: 'Artificial Intelligence' } },
+      majorIds: ['major-dsc-ba'],
+      trackChoices: { 'major-dsc-ba': { concentration: 'Artificial Intelligence' } },
     }), 0, ['CSC 171', 'CSC 246', 'CSC 247']);
-    const next = switchTrackChoice(plan, DATA, 'major-dsc-bs', 'concentration', 'Biology');
+    const next = switchTrackChoice(plan, DATA, 'major-dsc-ba', 'concentration', 'Biology');
     expect(placed(next)).toEqual(['CSC 171']);
-    expect(next.trackChoices['major-dsc-bs'].concentration).toBe('Biology');
+    expect(next.trackChoices['major-dsc-ba'].concentration).toBe('Biology');
   });
 
   it('keeps a BME course that appears on both concentrations', () => {
@@ -496,10 +496,10 @@ describe('switching a concentration drops the previous area\'s courses', () => {
   });
 
   it('uses the inferred area when none was declared yet', () => {
-    const plan = fill(planWith({ majorIds: ['major-dsc-bs'] }), 0, ['CSC 246', 'CSC 247']);
-    const next = switchTrackChoice(plan, DATA, 'major-dsc-bs', 'concentration', 'Biology');
+    const plan = fill(planWith({ majorIds: ['major-dsc-ba'] }), 0, ['CSC 246', 'CSC 247']);
+    const next = switchTrackChoice(plan, DATA, 'major-dsc-ba', 'concentration', 'Biology');
     expect(placed(next)).toEqual([]);
-    expect(next.trackChoices['major-dsc-bs'].concentration).toBe('Biology');
+    expect(next.trackChoices['major-dsc-ba'].concentration).toBe('Biology');
   });
 
   it('leaves AP/transfer credit in the bucket when the area changes', () => {
@@ -569,5 +569,26 @@ describe('full CS BS plan integration', () => {
 
     const errs = errorsOf(violations);
     expect(errs, JSON.stringify(errs, null, 1)).toEqual([]);
+  });
+});
+
+describe('Data Science BA vs BS', () => {
+  it('requires the supplementary courses for the BS only', () => {
+    const ids = (majorId) => computeProgress(planWith({ majorIds: [majorId] }), DATA)
+      .programs[0].groups.map((g) => g.id);
+    expect(ids('major-dsc-bs')).toContain('bs-supplementary');
+    expect(ids('major-dsc-bs')).toContain('bs-supplementary-elective');
+    expect(ids('major-dsc-ba')).not.toContain('bs-supplementary');
+    expect(ids('major-dsc-ba')).not.toContain('bs-supplementary-elective');
+  });
+
+  it('counts MATH 201 toward the BS supplementary before the concentration', () => {
+    const plan = fill(planWith({
+      majorIds: ['major-dsc-bs'],
+      trackChoices: { 'major-dsc-bs': { concentration: 'Computer Science, Statistics, and Mathematics' } },
+    }), 0, ['MATH 201', 'MATH 203']);
+    const groups = computeProgress(plan, DATA).programs[0].groups;
+    expect(groups.find((g) => g.id === 'bs-supplementary').complete).toBe(true);
+    expect(groups.find((g) => g.id === 'concentration').have).toBe(0);
   });
 });
