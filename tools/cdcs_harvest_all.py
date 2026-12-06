@@ -128,23 +128,45 @@ def merge_instructors(old, new):
         names.append(n)
     return names
 
+SECTION_STATUS = {'Open', 'Closed', 'Canceled', 'Cancelled'}
+
+def term_seats(sections):
+    """Enrolled and capacity summed over a course's sections in one term.
+
+    Lecture sections carry the seats when a course has any: its labs and
+    recitations hold the same students again. Canceled sections and sections
+    with no capacity are left out. None when CDCS gave no enrollment."""
+    live = [s for s in sections
+            if s.get('capacity') and s.get('status') not in ('Canceled', 'Cancelled')]
+    lectures = [s for s in live if s.get('kind') == 'Lecture']
+    use = lectures or live
+    if not use:
+        return None
+    return {'enrolled': sum(s['enrolled'] for s in use),
+            'capacity': sum(s['capacity'] for s in use)}
+
 def parse(src, term):
     text = re.sub(r'<script.*?</script>|<style.*?</style>', '', src, flags=re.S)
     text = re.sub(r'<[^>]+>', '\n', text)
     text = html.unescape(text)
     lines = [l.strip() for l in text.split('\n') if l.strip()]
-    catalog, cur = {}, None
+    catalog, cur, section = {}, None, None
     for i, l in enumerate(lines):
         m = code_re.match(l)
         if m:
             code = f'{m.group(1)} {m.group(2)}'
-            title, credits = None, None
+            title, credits, kind, status = None, None, None, None
             for j in range(i + 1, min(i + 8, len(lines))):
                 lj = lines[j]
                 if title is None and not code_re.match(lj) and lj not in TYPES:
                     title = lj
+                elif lj in TYPES and kind is None:
+                    kind = lj
                 elif num_re.match(lj):
-                    credits = float(lj); break
+                    credits = float(lj)
+                    if j + 1 < len(lines) and lines[j + 1] in SECTION_STATUS:
+                        status = lines[j + 1]
+                    break
             e = catalog.setdefault(code, {
                 'title': title or '', 'credits': None, 'desc': '',
                 'public_notes': '', 'restrictions': '', 'colocated': '',
@@ -155,6 +177,14 @@ def parse(src, term):
             if credits and (e['credits'] is None or credits > e['credits']): e['credits'] = credits
             if title and len(title) > len(e['title']): e['title'] = title
             cur = e
+            # Seats are counted per section; the Enrollment: field that
+            # follows belongs to this one.
+            section = {'kind': kind, 'status': status}
+            e.setdefault('sections', []).append(section)
+        elif l == 'Enrollment:' and cur and section is not None:
+            m_enr = re.match(r'Enrolled (\d+) Capacity (\d+)', collect_field(lines, i, 6))
+            if m_enr:
+                section['enrolled'], section['capacity'] = int(m_enr.group(1)), int(m_enr.group(2))
         elif l == 'Description:' and cur:
             cur['desc'] = keep_longer(cur['desc'], collect_field(lines, i))
         elif l == 'Offered:' and cur and i + 1 < len(lines):
@@ -171,6 +201,8 @@ def parse(src, term):
             cur['instructors'] = merge_instructors(
                 cur.get('instructors'), split_instructors(collect_field(lines, i)),
             )
+    for e in catalog.values():
+        e['seats'] = term_seats(e.pop('sections', []))
     return catalog
 
 def merge(into, add):
@@ -289,6 +321,13 @@ def combine(parts, old_raw):
         e['terms_offered'] = sorted(history, key=term_ord)
         e['terms_seen'] = sorted({season_of(k) for k in e['terms_offered']})
         e['instructors'] = sorted(e.get('instructors') or [], key=str.casefold)
+        # Seats come from the newest term that reported any: that is the
+        # registration still under way, or the last time the course ran.
+        e['seats'] = None
+        for o, key, x in reversed(seen):
+            if x.get('seats'):
+                e['seats'] = dict(x['seats'], term=key)
+                break
         catalog[code] = e
     # Courses CDCS no longer lists at all: keep the last known entry so plans
     # that use them still load, but with no terms in the window.
@@ -356,7 +395,7 @@ def main():
         if os.path.exists(out):
             part = json.load(open(out))
             sample = next(iter(part.values()), {})
-            if 'instructors' not in sample:  # pre-instructor dumps
+            if 'seats' not in sample:  # dumps from before seat counts
                 part = None
         if part is None:
             body = dict(form); body['ddlTerm'] = available[key]
@@ -377,7 +416,9 @@ def main():
             json.dump(part, open(out, 'w'))
         notes = sum(1 for e in part.values() if e.get('public_notes'))
         named = sum(1 for e in part.values() if e.get('instructors'))
-        print(f'{term_label(key)}: {len(part)} courses, {notes} with public notes, {named} with instructors')
+        seated = sum(1 for e in part.values() if e.get('seats'))
+        print(f'{term_label(key)}: {len(part)} courses, {notes} with public notes, '
+              f'{named} with instructors, {seated} with seat counts')
         parts[key] = part
         stats.append({'term': key, 'label': term_label(key), 'courses': len(part)})
 

@@ -14,6 +14,7 @@ import { plannedCourseIds, semesterIndexOf, withCourseMeta, addSemester, withTra
 import { computeProgress } from './progress.js';
 import { isLevelEntry, levelTag, levelSatisfied } from './equivalency.js';
 import { coversCourse, expandPlacedSet, listingOnPlan, listingsOf } from './crossList.js';
+import { seatKey } from './seats.js';
 
 const MAX_LOAD = 18;
 
@@ -158,9 +159,12 @@ function pickPrereqMember(orGroup, data, plan) {
     .filter((p) => !isLevelEntry(p) && data.courses[p])
     .map((cid) => {
       const c = data.courses[cid];
-      return { cid, stub: c.notRecentlyOffered ? 2 : (c.stub ? 1 : 0), depth: chainDepth(cid, data) };
+      return { cid, key: [c.notRecentlyOffered ? 2 : (c.stub ? 1 : 0), chainDepth(cid, data), ...seatKey(c)] };
     })
-    .sort((a, b) => (a.stub - b.stub) || (a.depth - b.depth) || a.cid.localeCompare(b.cid));
+    .sort((a, b) => {
+      for (let i = 0; i < a.key.length; i++) if (a.key[i] !== b.key[i]) return a.key[i] - b.key[i];
+      return a.cid.localeCompare(b.cid);
+    });
   return scored[0]?.cid || null;
 }
 
