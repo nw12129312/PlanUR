@@ -426,8 +426,8 @@ export function SemesterGrid({ toolbar, data, plan, activeSemesterId, onSetActiv
         </div>
       }
     >
-      {toolbar && <div className="px-3 py-2">{toolbar}</div>}
-      <div className="flex min-h-0 flex-col gap-5 p-3 pt-1">
+      {toolbar && <div className="px-3 pb-1">{toolbar}</div>}
+      <div className="flex min-h-0 flex-col gap-5 p-3 pt-0">
       {years.map((yearSems, yi) => {
         const yearCredits = yearSems.reduce(
           (a, s) => a + s.courseIds.reduce((b, cid) => b + (data.courses[cid]?.credits ?? 4), 0), 0);
