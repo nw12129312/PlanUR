@@ -372,8 +372,7 @@ export function CourseCard({ course: c, placed, uses = [], shortUses = false, vi
           {showTopTags && (
             <div className="chip-row flex min-w-0 max-w-full gap-3 overflow-x-auto">
               {uses.slice(0, 2).map((u, i) => (
-                <Tag key={i} tone={USE_TONE[u.kind] || 'major'}
-                  icon={u.kind === 'cluster' ? 'hexagon' : undefined} title={u.label}>
+                <Tag key={i} tone={USE_TONE[u.kind] || 'major'} title={u.label}>
                   {u.kind === 'cluster'
                     ? u.label.replace(/^Cluster:\s*/, '')
                     : (shortUses ? u.label.replace(/^[^:]+:\s*/, '') : u.label)}
