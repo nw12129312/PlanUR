@@ -13,7 +13,7 @@
 // Pure functions; no UI or storage imports.
 
 import { getCourseMeta, plannedCourseIds } from './model.js';
-import { getCourseStatus } from './grades.js';
+import { firstOpenSemesterIndex, getCourseStatus } from './grades.js';
 import { computeProgress } from './progress.js';
 import { checkAll } from './constraints.js';
 import { groupCandidates, clusterCandidates, clusterGroupCandidates } from './candidates.js';
@@ -279,7 +279,11 @@ function generateOnce(plan, data, { scope, targetLoad, maxLoad, bans, pathPrefer
   }));
   for (const cid of removable) delete p.courseMeta[cid];
 
-  const startIdx = scope.kind === 'fromSemester' ? Math.min(scope.index, p.semesters.length) : 0;
+  // Never fill a semester that's already history (completed or in progress).
+  const startIdx = Math.min(
+    Math.max(scope.kind === 'fromSemester' ? scope.index : 0, firstOpenSemesterIndex(p)),
+    p.semesters.length,
+  );
   const lastIdx = p.semesters.length - 1;
   const term = (i) => p.semesters[i].term;
   const packStyle = scheduleStyle || styleOf(p);

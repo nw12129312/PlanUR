@@ -1,0 +1,46 @@
+University of Rochester
+Unofficial Transcript
+Name: Sample Student          Student ID: 00000000
+Program: Computer Science (BS)   Expected Completion Date: Spring 2028
+Printed: 12/05/2026
+
+Test Credits Applied Toward Undergraduate Program
+Advanced Placement
+Course Description Attempted Earned Grade Points
+MATH 161 Calculus I 4.000 4.000 T 0.000
+STAT 212 Applied Statistics 4.000 4.000 T 0.000
+Test Totals 8.000 8.000 0.000
+
+Transfer Credit from Monroe Community College
+MTH 210 Discrete Structures 4.000 4.000 TR 0.000
+Transfer Totals 4.000 4.000 0.000
+
+Beginning of Undergraduate Record
+2024 Fall Semester (08/28/2024-12/20/2024)
+Course Description Attempted Earned Grade Points
+CSC 171-1 The Science of Programming 4.000 4.000 A 16.000
+MATH 162 Calculus II 4.000 4.000 B+ 13.200
+WRTG 105 Rhetoric of Poetry 4.000 4.000 A- 14.800
+PHYS 113 General Physics I 4.000 0.000 W 0.000
+Term GPA 3.667 Term Totals 16.000 12.000 44.000
+Cumulative GPA 3.667 Cumulative Totals 16.000 12.000 44.000
+
+2025 Spring Semester (01/15/2025-05/08/2025)
+Course Description Attempted Earned Grade Points
+CSC 172 The Science of Data Structures 4.000 4.000 A- 14.800
+MATH 165 Linear Algebra with Differential Equations 4.000 4.000 B 12.000
+ECON 108 Principles of Economics 4.000 4.000 S 0.000
+ZZZ 101 Not A Real Course 4.000 4.000 B 12.000
+Term GPA 3.350 Term Totals 12.000 12.000 26.800
+
+2025 Summer Session (05/19/2025-08/08/2025)
+MATH 162 Calculus II 4.000 4.000 A 16.000
+
+2025 Fall Semester (08/27/2025-12/19/2025)
+CSC 173 Computation and Formal Systems 4.000 4.000 B- 10.800
+CSC 242 Intro to Artificial Intelligence 4.000 4.000 A 16.000
+PHIL 110 Introduction to Logic I 4.000 4.000 B+ 13.200
+
+2026 Fall Semester (08/26/2026-12/18/2026)
+CSC 252 Computer Organization 4.000 0.000 0.000
+CSC 254 Programming Language Design and Implementation 4.000 0.000 0.000

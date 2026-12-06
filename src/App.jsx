@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { newPlan, addSemester, addSummerSemester, withCourseMeta, getCourseMeta, clearedPlan, isPlanEmpty } from './engine/model.js';
-import { cumulativeGpa, earnsNoCredit, formatGpa, withCourseGrade, withCourseStatus } from './engine/grades.js';
+import { cumulativeGpa, earnsNoCredit, firstOpenSemesterIndex, formatGpa, withCourseGrade, withCourseStatus } from './engine/grades.js';
 import { withScheduleStyle } from './engine/scheduleStyle.js';
 import { switchTrackChoice, withProgramSwap } from './engine/pathways.js';
 import { checkAll, resolveRequiredCredits } from './engine/constraints.js';
@@ -26,6 +26,8 @@ import { SemesterGrid } from './ui/SemesterGrid.jsx';
 import { Checklist } from './ui/Checklist.jsx';
 import { PlansModal } from './ui/PlansModal.jsx';
 import { ClearPlanModal } from './ui/ClearPlanModal.jsx';
+import { TranscriptImport } from './ui/TranscriptImport.jsx';
+import { applyTranscript } from './engine/transcript.js';
 import { SemesterPicker } from './ui/SemesterPicker.jsx';
 import { AccountMenu, SaveStatus } from './ui/AccountMenu.jsx';
 import { GenerateBar, DiffModal, CoverageModal } from './ui/AutoGen.jsx';
@@ -57,6 +59,8 @@ export default function App() {
   const [syncState, setSyncState] = useState(null);     // null | 'syncing' | 'synced' | 'offline'
   const [authBusy, setAuthBusy] = useState(false);
   const [accountNotice, setAccountNotice] = useState(null);
+  const [importOpen, setImportOpen] = useState(false);
+  const [importNotice, setImportNotice] = useState(null);
   const [ready, setReady] = useState(false);            // first load finished
   const [modalOpen, setModalOpen] = useState(false);
   const [clearOpen, setClearOpen] = useState(false);  // "Are you sure?" before clearing
@@ -553,6 +557,18 @@ export default function App() {
     return touch({ ...p, transfer: p.transfer.filter((t) => t.courseId !== cid) });
   });
 
+  const importTranscript = (parsed, options) => {
+    const { plan: next, summary } = applyTranscript(planRef.current, DATA, parsed, options);
+    setPlan(next);
+    setImportOpen(false);
+    const parts = [`Added ${summary.added} ${summary.added === 1 ? 'course' : 'courses'} from your transcript`];
+    if (summary.credit) parts.push(`${summary.credit} AP or transfer ${summary.credit === 1 ? 'credit' : 'credits'}`);
+    const next1 = next.semesters[firstOpenSemesterIndex(next)];
+    setImportNotice(`${parts.join(' and ')}. ${next.majorIds.length
+      ? `Auto-generate will plan ${next1 ? `from ${next1.label} on` : 'any semesters you add'}.`
+      : 'Choose your major, then auto-generate the rest.'}`);
+  };
+
   const onAddSemester = () => setPlan((p) => touch(addSemester(p)));
   const onAddSummer = (year) => setPlan((p) => touch(addSummerSemester(p, year)));
   const onRemoveSemester = (semId) => setPlan((p) => {
@@ -660,6 +676,10 @@ export default function App() {
                 title="Opens the print dialog. Choose Save as PDF to email your adviser">
                 Export PDF
               </Button>
+              <Button kind="quiet" onClick={() => setImportOpen(true)}
+                title="Add the courses you've taken from your Workday unofficial transcript">
+                Import transcript
+              </Button>
               <Button kind="quiet" onClick={() => setModalOpen(true)}>My plans</Button>
               {CLOUD && <AccountMenu user={user} busy={authBusy} onSignIn={signInAction} onSignOut={signOutAction} />}
             </div>
@@ -677,6 +697,13 @@ export default function App() {
         <div className="banner banner-info" role="status">
           {accountNotice}
           <button type="button" className="ml-2 underline hover:no-underline" onClick={() => setAccountNotice(null)}>Dismiss</button>
+        </div>
+      )}
+
+      {importNotice && (
+        <div className="banner banner-info" role="status">
+          {importNotice}
+          <button type="button" className="ml-2 underline hover:no-underline" onClick={() => setImportNotice(null)}>Dismiss</button>
         </div>
       )}
 
@@ -839,6 +866,10 @@ export default function App() {
 
       {clearOpen && (
         <ClearPlanModal planName={plan.name} onCancel={closeClear} onConfirm={clearPlan} />
+      )}
+
+      {importOpen && (
+        <TranscriptImport data={DATA} plan={plan} onApply={importTranscript} onClose={() => setImportOpen(false)} />
       )}
 
       {modalOpen && (

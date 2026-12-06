@@ -28,6 +28,10 @@ of every requirement as you go.
 - **Course status and GPA**: mark courses planned, in progress or completed,
   enter grades, and see your cumulative and major GPA checked against each
   program's minimum.
+- **Transcript import**: load your Workday unofficial transcript (PDF or
+  pasted text) to place the courses you've taken, with their terms and grades,
+  plus AP and transfer credit. It's read in the browser and never uploaded.
+  Auto-generate then plans only the semesters after it.
 - **What-if audits** show how your plan would do for any other major or minor,
   instead of or alongside your current one, without changing it.
 - **Closest to finishing** ranks the minors and clusters you're nearest to
