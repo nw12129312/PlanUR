@@ -1,6 +1,6 @@
 {
  "source": "https://cdcs.ur.rochester.edu/",
- "harvestedOn": "2026-11-26",
+ "harvestedOn": "2026-12-08",
  "years": 3,
  "windowStart": "2023-fall",
  "skipped": [
@@ -60,7 +60,7 @@
   {
    "term": "2027-spring",
    "label": "Spring 2027",
-   "courses": 1998
+   "courses": 1994
   }
  ]
 }
