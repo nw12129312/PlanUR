@@ -62,10 +62,10 @@ export function GenerateBar({ plan, data, onGenerate, onLockAll, onClear, canCle
 
   // Centered so it reads as the next step after choosing programs; Clear
   // sits off to the left and the lock toggle off to the right, both kept
-  // well away from Auto-generate. On narrow widths Clear drops to the end.
+  // well away from Auto-generate. On narrow widths both drop to one row below it.
   return (
-    <div className="grid grid-cols-1 items-center justify-items-center gap-2 @min-[560px]:grid-cols-[1fr_auto_1fr]">
-      <div className="order-last flex justify-center justify-self-stretch whitespace-nowrap @min-[560px]:order-none @min-[560px]:justify-start">
+    <div className="grid grid-cols-2 items-center gap-2 @min-[560px]:grid-cols-[1fr_auto_1fr]">
+      <div className="order-2 flex justify-start whitespace-nowrap @min-[560px]:order-none">
         {onClear && (
           <Button kind="danger" disabled={!canClear || busy} onClick={onClear}
             title="Remove every course, program and credit from this plan">
@@ -73,7 +73,7 @@ export function GenerateBar({ plan, data, onGenerate, onLockAll, onClear, canCle
           </Button>
         )}
       </div>
-      <div className="flex flex-col items-center gap-0.5">
+      <div className="order-1 col-span-2 flex flex-col items-center gap-0.5 @min-[560px]:order-none @min-[560px]:col-span-1">
       <div className="flex flex-wrap items-center justify-center gap-1.5 whitespace-nowrap">
       <Button kind="primary" disabled={!canGenerate}
         onClick={() => onGenerate(scopeFromKey(scopeKey), Number(target), accelerated ? 'accelerated' : 'auto')}>
@@ -133,11 +133,11 @@ export function GenerateBar({ plan, data, onGenerate, onLockAll, onClear, canCle
       <span className="text-center text-xs text-ink-3">{hint}</span>
       </div>
 
-      <div className="flex justify-center justify-self-stretch whitespace-nowrap @min-[560px]:justify-end">
+      <div className="order-3 flex justify-end whitespace-nowrap @min-[560px]:order-none">
       <Button kind="quiet" disabled={placed.length === 0} onClick={() => onLockAll(!allLocked)}
         title={allLocked
-          ? 'Unlock every placed course (full clean regenerate)'
-          : 'Lock every placed course (regenerate touches nothing)'}>
+          ? 'Unlock every placed course so auto-generate can replace any of them'
+          : 'Lock every placed course so auto-generate leaves them alone'}>
         <Icon name={allLocked ? 'unlock' : 'lock'} size="sm" /> {allLocked ? 'Unlock all' : 'Lock all'}
       </Button>
       </div>
@@ -158,11 +158,11 @@ export function CoverageModal({ coverage, onAdjust, onProceed }) {
         </h2>
         <p className="text-sm leading-snug text-ink-2">{coverage.message}</p>
         <p className="mt-2 text-xs leading-snug text-ink-3">
-          You can still generate a plan. This is advisory, and you can add a cluster or minor later.
+          You can still generate a plan and add a cluster or minor later.
         </p>
         <div className="mt-3 flex flex-wrap justify-end gap-2">
-          <Button kind="quiet" onClick={onProceed}>Proceed anyway</Button>
-          <Button kind="primary" autoFocus onClick={onAdjust}>Go back and adjust selections</Button>
+          <Button kind="quiet" onClick={onProceed}>Generate anyway</Button>
+          <Button kind="primary" autoFocus onClick={onAdjust}>Change selections</Button>
         </div>
       </div>
     </div>
@@ -283,13 +283,13 @@ export function DiffModal({ base, result, data, onApply, onClose }) {
             <div className="mt-4 space-y-1.5">
               {result.infeasible.map((x, i) => (
                 <div key={`inf${i}`} className="flex items-start gap-1.5">
-                  <SevChip severity="warning" title="Auto-generate could not satisfy this within the current semesters.">Not possible</SevChip>
+                  <SevChip severity="warning" title="Auto-generate couldn't fit this into the current semesters.">Not possible</SevChip>
                   <span className="text-xs leading-snug text-ink-2">{x.message}</span>
                 </div>
               ))}
               {result.warnings.map((w, i) => (
                 <div key={`w${i}`} className="flex items-start gap-1.5">
-                  <SevChip severity="info" title="Generation note">Note</SevChip>
+                  <SevChip severity="info" title="Note">Note</SevChip>
                   <span className="text-xs leading-snug text-ink-2">{w}</span>
                 </div>
               ))}

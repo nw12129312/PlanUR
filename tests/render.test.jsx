@@ -49,7 +49,7 @@ describe('UI render smoke', () => {
     expect(html).toContain('My plans');
     expect(html).not.toContain('Sign in with Google'); // hidden until an account backend is configured
     expect(html).toContain('Export PDF');
-    expect(html).toContain('Schedule for advisor review');
+    expect(html).toContain('Schedule for adviser review');
   });
 
   it('renders all panels with a heavily loaded plan (violations, badges, meters)', () => {
@@ -92,7 +92,7 @@ describe('UI render smoke', () => {
     expect(grid).toContain('Summer 2027');
     expect(grid).toContain('CSC 171');
     expect(grid).toContain('Drop here to move without swapping');
-    expect(grid).toContain('Transfer');
+    expect(grid).toContain('transfer credit');
     expect(grid).toContain('From exam');
     expect(grid).toContain('MATH 141');
 
@@ -112,7 +112,7 @@ describe('UI render smoke', () => {
       />,
     );
     expect(packet).toContain('CSC 171');
-    expect(packet).toContain('advisor review');
+    expect(packet).toContain('adviser review');
     expect(packet).toContain('Computer Science');
   });
 
@@ -147,13 +147,13 @@ describe('UI render smoke', () => {
     const setup = renderToString(
       <SetupPanel data={DATA} plan={plan} clustersNeeded={2} coverage={coverage} onChange={() => {}} />,
     );
-    expect(setup).toContain('generally expects');
+    expect(setup).toContain('all three divisions');
 
     const modal = renderToString(
       <CoverageModal coverage={coverage} onAdjust={() => {}} onProceed={() => {}} />,
     );
-    expect(modal).toContain('Go back and adjust selections');
-    expect(modal).toContain('Proceed anyway');
+    expect(modal).toContain('Change selections');
+    expect(modal).toContain('Generate anyway');
 
     // satisfied combinations render no banner
     plan.clusterIds = []; plan.minorIds = [];
@@ -161,7 +161,7 @@ describe('UI render smoke', () => {
     const setup2 = renderToString(
       <SetupPanel data={DATA} plan={plan} clustersNeeded={2} coverage={ok} onChange={() => {}} />,
     );
-    expect(setup2).not.toContain('generally expects');
+    expect(setup2).not.toContain('all three divisions');
   });
 
   it('renders a Political Science concentration picker in the audit', () => {

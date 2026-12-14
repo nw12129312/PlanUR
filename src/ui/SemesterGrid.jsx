@@ -207,10 +207,10 @@ function TransferBucket({
   };
 
   return (
-    <section aria-label="AP / IB / transfer credit" className="pt-2">
+    <section aria-label="AP, IB and transfer credit" className="pt-2">
       <details className="group/xfer">
       <summary className="flex min-h-9 cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
-        <h3 className="label-caps">AP, IB and Transfer credit</h3>
+        <h3 className="label-caps">AP, IB and transfer credit</h3>
         <span className="flex-1" aria-hidden="true" />
         <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink-2">
           <Icon name="plus" size="sm" /> Add credit

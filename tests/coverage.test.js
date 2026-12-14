@@ -59,7 +59,7 @@ describe('divisionalCoverageForPlan (applicability + message)', () => {
     expect(r.missingDivisions.sort()).toEqual(['humanities', 'social-sciences']);
     expect(r.message).toContain('Computer Science BS major');
     expect(r.message).toContain('Computer Science minor');
-    expect(r.message).toContain('generally expects');
+    expect(r.message).toContain('all three divisions');
   });
 
   it('names the single missing division in the message', () => {
@@ -90,7 +90,7 @@ describe('divisionalCoverageForPlan (applicability + message)', () => {
     expect(r.applicable).toBe(true);
     expect(r.satisfied).toBe(false);
     expect(r.missingDivisions).toEqual(['natural-sciences']);
-    expect(r.message).toContain('unverified');
+    expect(r.message).toContain("isn't confirmed");
   });
 
   it('comboKey changes when selections change (drives re-acknowledgment)', () => {

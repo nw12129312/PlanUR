@@ -75,7 +75,7 @@ function detailsTitle(c) {
   if (c.prereqNote) parts.push(`Note: ${c.prereqNote}`);
   if (c.description) parts.push(c.description);
   if (c.notRecentlyOffered) parts.push(notRecentlyOfferedMessage(c, offeringWindow));
-  if (c.stub) parts.push('Stub entry: known only from the cluster listing; credits/terms not yet sourced.');
+  if (c.stub) parts.push('Known only from a cluster listing, so its credits and terms are assumed.');
   return parts.join('\n');
 }
 
@@ -356,16 +356,21 @@ export function CourseCard({ course: c, placed, uses = [], shortUses = false, vi
       title={title}
       style={{ transitionDuration: 'var(--dur)' }}
       data-status={placed ? status : undefined}
-      className={`group/course course-card rounded-md px-2 py-1.5 text-sm transition-colors ${
+      className={`@container/card group/course course-card rounded-md px-2 py-1.5 text-sm transition-colors ${
         dropOver
           ? 'bg-accent-soft outline-2 outline-accent'
           : 'bg-surface hover:bg-surface-2'
       } ${draggable ? 'cursor-grab active:cursor-grabbing' : ''}`}
     >
-      <div className="flex items-center gap-2">
-        <span className="code min-w-[4.75rem] shrink-0 whitespace-nowrap text-ink">{c.id}</span>
+      <div className={`flex items-center gap-2 ${placed ? '@max-[539px]/card:items-start' : ''}`}>
+        {/* Code and title share the first line. On a narrow card they take the
+            whole line and the tags and status drop below; on a wide card the
+            tags follow the title on the same line. */}
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-0.5">
-          <span className={`min-w-0 text-[13px] leading-snug text-ink-2 ${placed ? 'max-w-full truncate' : 'line-clamp-2 flex-1'}`}>{c.title}</span>
+          <span className={`flex min-w-0 items-baseline gap-2 ${placed ? 'basis-full @min-[540px]/card:basis-auto @min-[540px]/card:max-w-full' : 'flex-1'}`}>
+            <span className="code shrink-0 whitespace-nowrap text-ink @min-[540px]/card:min-w-[4.75rem]">{c.id}</span>
+            <span className={`min-w-0 text-[13px] leading-snug text-ink-2 ${placed ? 'truncate' : 'line-clamp-2'}`}>{c.title}</span>
+          </span>
           {/* What the course counts toward, and anything wrong with it, sits
               beside the title; the bottom row is kept for instructors and
               reviews. Tags stay on one scrollable line rather than wrapping. */}
@@ -391,7 +396,7 @@ export function CourseCard({ course: c, placed, uses = [], shortUses = false, vi
                 </Tag>
               )}
               {c.notRecentlyOffered && <NotOfferedTag course={c} />}
-              {c.stub && <Tag tone="warn" title="Known only from the cluster listing; credits and terms not yet sourced.">Unverified</Tag>}
+              {c.stub && <Tag tone="warn" title="Known only from a cluster listing, so its credits and terms are assumed.">Unverified</Tag>}
               {/* One chip per distinct rule. Department-ordering fires once per
                   course pair, so an unfiltered map stacked four identical amber
                   chips on a single card. */}
