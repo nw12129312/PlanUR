@@ -34,7 +34,7 @@ function MoveHereSlot({ empty, label, onDrop }) {
       className={`flex min-h-10 items-center justify-center rounded-md px-2 py-1.5 text-center text-xs transition ${
         over
           ? 'bg-accent-soft font-semibold text-accent'
-          : empty ? 'bg-ground text-ink-3' : 'text-ink-3'
+          : empty ? 'bg-surface-2 text-ink-3' : 'text-ink-3'
       }`}
     >
       {over
@@ -61,7 +61,7 @@ function SemesterCard({ sem, data, plan, onDropOnCourse, onMoveToSemester, onRem
           type="button"
           onClick={onSetActive}
           title="Make this the target semester for the add button in course search"
-          className={`-mx-1 rounded-md px-1 text-sm font-bold transition ${
+          className={`-mx-1 rounded-md px-1 text-sm font-semibold transition ${
             active ? 'text-accent' : 'text-ink hover:text-accent'
           }`}
         >
@@ -98,7 +98,7 @@ function SemesterCard({ sem, data, plan, onDropOnCourse, onMoveToSemester, onRem
           {v.message}
         </SevChip>
       ))}
-      <div className="space-y-1">
+      <div className="">
         {sem.courseIds.map((cid) => {
           const c = data.courses[cid];
           if (!c) return null;
@@ -308,7 +308,7 @@ function TransferBucket({
             else g.courses.forEach((t) => onRemoveTransfer(t.courseId));
           };
           return (
-            <div key={g.key} className="flex items-start justify-between gap-2 rounded-md bg-ground px-2.5 py-1.5">
+            <div key={g.key} className="flex items-start justify-between gap-2 rounded-md bg-surface-2 px-2.5 py-1.5">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                   <span className="text-[13px] font-semibold text-ink">{g.manual ? <span className="code">{g.title}</span> : g.title}</span>
@@ -434,7 +434,7 @@ export function SemesterGrid({ toolbar, data, plan, activeSemesterId, onSetActiv
         return (
           <section key={yi} aria-label={YEAR_NAMES[yi] || `Year ${yi + 1}`}>
             <div className="mb-1.5 flex items-baseline gap-2 px-0.5">
-              <h3 className="text-sm font-bold text-ink">
+              <h3 className="text-xs font-medium text-ink-3">
                 {YEAR_NAMES[yi] || `Year ${yi + 1}`}
               </h3>
               <span className="tnum text-xs text-ink-3">{yearCredits} cr</span>

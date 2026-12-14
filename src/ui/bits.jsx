@@ -76,7 +76,7 @@ export function Tag({ tone = 'neutral', children, title, icon }) {
   return (
     <span
       title={title}
-      className={`chip-line gap-1 py-0.5 text-xs font-semibold ${tones[tone]}`}
+      className={`chip-line gap-1 py-0.5 text-xs font-medium ${tones[tone]}`}
     >
       {icon && <Icon name={icon} size="sm" />}
       <span className="chip-text">{children}</span>

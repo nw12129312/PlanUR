@@ -21,7 +21,7 @@ export function PlansModal({ index, currentId, onLoad, onRename, onDuplicate, on
         )}
         <ul className="space-y-2">
           {index.map((e) => (
-            <li key={e.id} className={`rounded-lg p-2.5 ${e.id === currentId ? 'bg-accent-soft' : 'bg-ground'}`}>
+            <li key={e.id} className={`rounded-lg p-2.5 ${e.id === currentId ? 'bg-accent-soft' : 'bg-surface-2'}`}>
               {renaming === e.id ? (
                 <form
                   className="flex gap-2"
