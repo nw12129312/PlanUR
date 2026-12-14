@@ -10,7 +10,7 @@
   ],
   "status": "ACTIVE",
   "sourceUrl": "https://www.hajim.rochester.edu/bme/undergraduate/requirements.html",
-  "sourcedOn": "2026-07-05",
+  "sourcedOn": "2026-12-14",
   "snapshot": "data-src/pages/bme/bme_undergraduate_requirements.html",
   "clustersRequired": 1,
   "allowedClusterDivisions": [
@@ -51,12 +51,21 @@
       "id": "math",
       "label": "Mathematics",
       "rule": {
-        "type": "all_of",
-        "courses": [
-          "MATH 161",
-          "MATH 162",
-          "MATH 164",
-          "MATH 165"
+        "type": "sequence_one_of",
+        "sequences": [
+          [
+            "MATH 161",
+            "MATH 162",
+            "MATH 164",
+            "MATH 165"
+          ],
+          [
+            "MATH 141",
+            "MATH 142",
+            "MATH 143",
+            "MATH 164",
+            "MATH 165"
+          ]
         ]
       },
       "sourceQuote": "Four math courses: MATH 161: Calculus IA*; MATH 162: Calculus IIA*; MATH 165: Linear Algebra with Differential Equations; MATH 164: Multidimensional Calculus (*MATH 141, 142, and 143 are equivalent to MATH 161 and 162)"
@@ -77,13 +86,20 @@
       "id": "physics",
       "label": "Physics",
       "rule": {
-        "type": "all_of",
-        "courses": [
-          "PHYS 121",
-          "PHYS 122"
+        "type": "sequence_one_of",
+        "sequences": [
+          [
+            "PHYS 121",
+            "PHYS 122"
+          ],
+          [
+            "PHYS 113",
+            "PHYS 122"
+          ]
         ]
       },
-      "sourceQuote": "Two physics courses: PHYS 121 or PHYS 121P: Mechanics or PHYS 113, if taking MATH 140 series; PHYS 122 or PHYS 122P: Electricity and Magnetism"
+      "sourceQuote": "Two physics courses: PHYS 121 or PHYS 121P: Mechanics or PHYS 113, if taking MATH 140 series; PHYS 122 or PHYS 122P: Electricity and Magnetism",
+      "note": "PHYS 113 replaces PHYS 121 for students in the MATH 140 series."
     },
     {
       "id": "biology",
@@ -172,6 +188,46 @@
       },
       "sourceQuote": "Students can then choose which area of biomedical engineering they want to specialize in by choosing one of the following concentration areas: Biomechanics; Biosignals and biosystems; Cell and tissue engineering; Medical optics. Biomedical engineering concentration courses: 16 credits.",
       "note": "Each concentration is three named courses plus one upper-level BME (examples from the requirements page). Other upper-level BME courses and a custom concentration by petition may also count \u2014 confirm with the BME Curriculum Guide."
+    },
+    {
+      "id": "hum-soc",
+      "label": "Humanities/social science beyond the cluster",
+      "rule": {
+        "type": "n_from_filter",
+        "n": 1,
+        "filter": {
+          "depts": [
+            "ENGL",
+            "HIST",
+            "PHIL",
+            "RELC",
+            "MUSC",
+            "ANTH",
+            "PSCI",
+            "ECON",
+            "PSYC",
+            "SOCI",
+            "LING",
+            "AHST",
+            "BLST",
+            "GSWS"
+          ],
+          "minNumber": 100,
+          "maxNumber": 399
+        }
+      },
+      "note": "BME requires four humanities/social science courses: a three-course cluster plus one more. Department list approximated by humanities/social science departments."
+    },
+    {
+      "id": "professional-writing",
+      "label": "Professional writing (WRTG 273)",
+      "rule": {
+        "type": "all_of",
+        "courses": [
+          "WRTG 273"
+        ]
+      },
+      "sourceQuote": "All students must complete WRTG 273: Communicating Your Professional Identity"
     }
   ],
   "upperLevelWriting": {

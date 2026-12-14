@@ -76,6 +76,16 @@ function equivalencyGoverns(courses, data) {
   return courses.some((c) => active.some((g) => g.paths.some((p) => p.courses.includes(c))));
 }
 
+// True when the sequences differ only in courses equivalency groups govern
+// (MATH 161-162 vs 141-143, PHYS 121 vs 113): a choice among equivalent
+// paths, where the first-listed sequence is the department's standard one.
+function pureEquivalencySequences(sequences, data) {
+  const active = activeGroups(data.equivalencyGroups || []);
+  const governed = (c) => active.some((g) => g.paths.some((p) => p.courses.includes(c)));
+  const common = (c) => sequences.every((seq) => seq.includes(c));
+  return sequences.length > 1 && sequences.flat().every((c) => common(c) || governed(c));
+}
+
 // Which sequence of a sequence_one_of rule the plan is already on (or should
 // start): most members already placed, then fewest courses left to add.
 function pickSequence(sequences, data, placed) {
@@ -153,6 +163,10 @@ function buildLedger(plan, data, scope) {
         need: remaining,
         candidates: finalCands,
         flexible,
+        // A not-yet-started sequence_one_of lists the department's standard
+        // path first; equivalency choices lean toward it (PHYS 121, not 113).
+        preferred: def.rule.type === 'sequence_one_of' && !seqStarted &&
+          pureEquivalencySequences(def.rule.sequences, data) ? def.rule.sequences[0] : null,
         rule: def.rule,
         reason: `${program.name} ${program.degree}: ${g.label}` +
           (g.chosenTrack ? ` (${g.chosenTrack})` : ''),
@@ -314,7 +328,7 @@ function generateOnce(plan, data, { scope, targetLoad, maxLoad, bans, pathPrefer
   // prerequisite support, PWR) names outright. A program that requires PHYS 121
   // by name has already chosen its intro-physics path; picking a different one
   // on offering grounds would make that requirement permanently unsatisfiable.
-  const resolveEquivGroups = (candidateSet, placedSet, currentTerm, pinned = new Set()) => {
+  const resolveEquivGroups = (candidateSet, placedSet, currentTerm, pinned = new Set(), preferred = new Set()) => {
     for (const g of equivGroupsActive) {
       if (pathChoice.has(g.id)) continue;
       if (!g.paths.some((p) => p.courses.some((c) => candidateSet.has(c)))) continue;
@@ -364,6 +378,7 @@ function generateOnce(plan, data, { scope, targetLoad, maxLoad, bans, pathPrefer
           unreachable(p),      // prerequisites still obtainable
           pathPreference === 'accelerated' ? (p.accelerated ? 0 : 1) : 0,
           trackMismatch(p),    // same track as the linked groups already chosen
+          p.courses.some((c) => preferred.has(c)) ? 0 : 1, // a requirement's standard path
           offeredNow,          // next course placeable this term
           credits,             // lighter total load
           p.courses.length,
@@ -410,7 +425,8 @@ function generateOnce(plan, data, { scope, targetLoad, maxLoad, bans, pathPrefer
     const placedAll = new Set(plannedCourseIds(p));
     const poolSet = new Set(entries.flatMap((e) => e.candidates));
     const pinnedSet = new Set(entries.filter((e) => !e.flexible).flatMap((e) => e.candidates));
-    resolveEquivGroups(poolSet, placedAll, term(s), pinnedSet);
+    const preferredSet = new Set(entries.flatMap((e) => e.preferred || []));
+    resolveEquivGroups(poolSet, placedAll, term(s), pinnedSet, preferredSet);
     for (const e of entries) e.candidates = e.candidates.filter((c) => eligibleByEquiv(c, placedAll));
     const support = [];
     // A cross-listed prerequisite goes in under the major's own department

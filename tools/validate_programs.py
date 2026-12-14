@@ -64,7 +64,7 @@ def check_rule(rule, where):
         f = rule.get('filter', {})
         if rule.get('n', 0) < 1: E(f'{where}: n_from_filter n<1')
         if not f.get('depts'): W(f'{where}: filter without depts (matches everything)')
-        for c in f.get('exclude', []) or []: check_code(c, where)
+        for c in (f.get('exclude', []) or []) + (f.get('include', []) or []): check_code(c, where)
     elif t == 'track_n_of':
         tracks = rule.get('tracks', {})
         if not tracks: E(f'{where}: track_n_of with no tracks')
