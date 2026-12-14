@@ -231,8 +231,13 @@ body {
   color: var(--ink);
 }
 .wordmark-u { color: var(--wordmark-blue) !important; }
-/* Dandelion #FFC200 — brand hex, same in both themes. */
-.wordmark-r { color: #FFC200 !important; }
+/* Dandelion #FFC200 on dark. On white it reads at 1.6:1, so light mode uses
+   a deeper gold (4.6:1). */
+.wordmark-r { color: #947000 !important; }
+:root[data-theme="dark"] .wordmark-r { color: #FFC200 !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .wordmark-r { color: #FFC200 !important; }
+}
 
 .site-footer {}
 

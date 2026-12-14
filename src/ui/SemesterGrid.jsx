@@ -34,7 +34,7 @@ function MoveHereSlot({ empty, label, onDrop }) {
       className={`flex min-h-10 items-center justify-center rounded-md px-2 py-1.5 text-center text-xs transition ${
         over
           ? 'bg-accent-soft font-semibold text-accent'
-          : 'text-ink-3'
+          : empty ? 'bg-ground text-ink-3' : 'text-ink-3'
       }`}
     >
       {over
@@ -52,8 +52,8 @@ function SemesterCard({ sem, data, plan, onDropOnCourse, onMoveToSemester, onRem
   return (
     <section
       aria-label={sem.label}
-      className={`group/sem flex min-w-0 flex-col gap-1.5 rounded-lg p-2 transition-colors ${
-        active ? 'bg-accent-soft' : 'bg-ground'
+      className={`group/sem flex min-w-0 flex-col gap-1.5 rounded-lg transition-colors ${
+        active ? 'bg-accent-soft p-2' : 'py-1'
       }`}
     >
       <header className="flex items-baseline gap-2">
@@ -439,7 +439,7 @@ export function SemesterGrid({ toolbar, data, plan, activeSemesterId, onSetActiv
               </h3>
               <span className="tnum text-xs text-ink-3">{yearCredits} cr</span>
             </div>
-            <div className={`grid grid-cols-1 gap-2 @min-[600px]:grid-cols-2${yearSems.length > 2 ? ' @min-[900px]:grid-cols-3' : ''}`}>
+            <div className={`grid grid-cols-1 gap-x-5 gap-y-3 @min-[600px]:grid-cols-2${yearSems.length > 2 ? ' @min-[900px]:grid-cols-3' : ''}`}>
               {yearSems.map((sem) => (
                 <SemesterCard
                   key={sem.id}

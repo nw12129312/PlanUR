@@ -359,7 +359,7 @@ export function CourseCard({ course: c, placed, uses = [], shortUses = false, vi
       className={`@container/card group/course course-card rounded-md px-2 py-1.5 text-sm transition-colors ${
         dropOver
           ? 'bg-accent-soft outline-2 outline-accent'
-          : 'bg-surface hover:bg-surface-2'
+          : placed ? 'bg-ground hover:bg-surface-2' : 'bg-surface hover:bg-surface-2'
       } ${draggable ? 'cursor-grab active:cursor-grabbing' : ''}`}
     >
       <div className={`flex items-center gap-2 ${placed ? '@max-[539px]/card:items-start' : ''}`}>
