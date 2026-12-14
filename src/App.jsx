@@ -10,7 +10,7 @@ import { conflictForAdd } from './engine/equivalency.js';
 import { applyRequirementOption, placeCourseWithPrereqs } from './engine/swapRequirement.js';
 import { swapPlacedCourses, moveCourseToSemester, placementWarnings } from './engine/courseMove.js';
 import { applyRecordedExams, previewExamAdd, removeExamsFromPlan, upsertRecordedExam } from './engine/examCredit.js';
-import { divisionalCoverageForPlan } from './engine/coverage.js';
+import { divisionalCoverageForPlan, clustersNeededFor } from './engine/coverage.js';
 import { listingOnPlan } from './engine/crossList.js';
 import { addCourseToSemester, semesterOptionsForCourse } from './engine/placement.js';
 // dataStore is the ONLY module that touches browser storage (and the only
@@ -327,12 +327,7 @@ export default function App() {
   const overallGpa = useMemo(() => cumulativeGpa(plan, DATA), [plan]);
   const errorCount = violations.filter((v) => v.severity === 'error').length;
 
-  const clustersNeeded = useMemo(() => {
-    const majors = plan.majorIds.map((id) => DATA.programs.find((p) => p.id === id)).filter(Boolean);
-    const base = majors.length ? Math.max(...majors.map((m) => m.clustersRequired ?? 2)) : 2;
-    const substitutions = plan.minorIds.length + Math.max(0, plan.majorIds.length - 1);
-    return Math.max(0, base - substitutions);
-  }, [plan.majorIds, plan.minorIds]);
+  const clustersNeeded = useMemo(() => clustersNeededFor(plan, DATA), [plan]);
 
   // ---- plan mutations ----
   const touch = (p) => ({ ...p, lastEdited: Date.now() });

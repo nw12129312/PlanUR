@@ -96,3 +96,25 @@ export function divisionalCoverageForPlan(plan, data) {
 
   return { applicable, ...result, message, comboKey };
 }
+
+// How many clusters the plan still needs. The major with the largest
+// clustersRequired sets the base; another major or a minor stands in for a
+// cluster only when it sits in a division that major's clusters may come
+// from (for Hajim majors: humanities or social sciences), and each division
+// is substituted at most once. An engineering minor therefore never replaces
+// a Hajim major's humanities/social-science cluster.
+export function clustersNeededFor(plan, data) {
+  const programById = new Map(data.programs.map((p) => [p.id, p]));
+  const majors = plan.majorIds.map((id) => programById.get(id)).filter(Boolean);
+  if (!majors.length) return 2;
+  const base = majors.reduce((a, m) => ((m.clustersRequired ?? 2) > (a.clustersRequired ?? 2) ? m : a));
+  const needed = base.clustersRequired ?? 2;
+  const allowed = base.allowedClusterDivisions
+    || data.policy.divisions.filter((d) => d !== base.division && d !== 'engineering');
+  const substitutes = [
+    ...majors.filter((m) => m !== base),
+    ...plan.minorIds.map((id) => programById.get(id)).filter(Boolean),
+  ];
+  const covered = new Set(substitutes.map((p) => p.division).filter((d) => allowed.includes(d)));
+  return Math.max(0, needed - covered.size);
+}

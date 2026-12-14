@@ -8,7 +8,7 @@
   ],
   "status": "ACTIVE",
   "sourceUrl": "https://www.hajim.rochester.edu/optics/undergraduate/major.html",
-  "sourcedOn": "2026-08-01",
+  "sourcedOn": "2026-12-14",
   "snapshot": "data-src/pages/optics/optics_undergraduate_major.html",
   "clustersRequired": 1,
   "allowedClusterDivisions": [
@@ -23,7 +23,16 @@
     "minFromDepts": null,
     "max100Level": null
   },
-  "upperLevelWriting": null,
+  "upperLevelWriting": {
+    "label": "Upper-level writing (WRTG 273)",
+    "rule": {
+      "type": "all_of",
+      "courses": [
+        "WRTG 273"
+      ]
+    },
+    "sourceQuote": "Optics and optical engineering students must also complete the following course to fulfill their upper level writing requirement: WRTG 273"
+  },
   "id": "major-opte-bs",
   "name": "Optical Engineering",
   "notes": [
@@ -32,20 +41,19 @@
     "CHEM 137 is preferred for the chemistry requirement; CHEM 131 or an AP score of 4-5 also satisfies it.",
     "Honors physics (PHYS 141-143) does not follow the same semester sequencing as the PHYS 12X series - consult your faculty advisor before planning it.",
     "Twelve technical elective credits are required, usually three 4-credit courses. The page gives suggested themes (biomedical optics, optics and math, lens design, photonic materials/devices, optics and physics) rather than a fixed list, so the electives are modeled as any 200-level or higher OPT course plus related engineering, math, and physics courses.",
-    "The department directs students to the Optics Undergraduate Handbook PDF for full requirements and policies.",
-    "NEEDS VERIFICATION - upper-level writing: the major page states no ULW policy and the harvested catalog contains no W-designated OPT courses, so no rule is encoded rather than inventing one."
+    "The department directs students to the Optics Undergraduate Handbook PDF for full requirements and policies."
   ],
   "requirementGroups": [
     {
       "id": "matlab",
-      "label": "Matlab for optics",
+      "label": "Optical measurements and computational analysis",
       "rule": {
         "type": "all_of",
         "courses": [
-          "OPT 211"
+          "OPT 197"
         ]
       },
-      "sourceQuote": "Foundational Courses: OPT 211: Matlab for Optics I"
+      "sourceQuote": "Foundational Courses: OPT 197: Optical Measurements and Computational Analysis"
     },
     {
       "id": "programming",
@@ -77,12 +85,27 @@
       "id": "math",
       "label": "Mathematics",
       "rule": {
-        "type": "all_of",
-        "courses": [
-          "MATH 161",
-          "MATH 162",
-          "MATH 164",
-          "MATH 165"
+        "type": "sequence_one_of",
+        "sequences": [
+          [
+            "MATH 161",
+            "MATH 162",
+            "MATH 164",
+            "MATH 165"
+          ],
+          [
+            "MATH 141",
+            "MATH 142",
+            "MATH 143",
+            "MATH 164",
+            "MATH 165"
+          ],
+          [
+            "MATH 171",
+            "MATH 172",
+            "MATH 173",
+            "MATH 174"
+          ]
         ]
       },
       "sourceQuote": "MATH 161: Calculus IA and MATH 162: Calculus IIA (AP scores may give credit and/or placement); MATH 164: Multidimensional Calculus; MATH 165: Linear Algebra with Differential Equations"
@@ -188,6 +211,35 @@
       },
       "sourceQuote": "Students can think of the technical elective requirement as a 'cluster.' The goal is to study an area that is of interest, but not part of the core requirements. Twelve technical elective credits are required, which is usually completed with three four credit courses.",
       "note": "Suggested themes only; modeled as related 200+ level technical courses."
+    },
+    {
+      "id": "hum-soc",
+      "label": "Humanities/social science beyond the cluster",
+      "rule": {
+        "type": "n_from_filter",
+        "n": 1,
+        "filter": {
+          "depts": [
+            "ENGL",
+            "HIST",
+            "PHIL",
+            "RELC",
+            "MUSC",
+            "ANTH",
+            "PSCI",
+            "ECON",
+            "PSYC",
+            "SOCI",
+            "LING",
+            "AHST",
+            "BLST",
+            "GSWS"
+          ],
+          "minNumber": 100,
+          "maxNumber": 399
+        }
+      },
+      "note": "Optics requires 16 credits of humanities/social science: a three-course cluster plus one more."
     }
   ]
 }

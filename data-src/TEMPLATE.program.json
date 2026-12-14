@@ -8,7 +8,7 @@
     "  all_of            {type, courses: [codes]}                          - every course required",
     "  n_of              {type, n, options: [codes]}                       - choose n from the list",
     "  sequence_one_of   {type, sequences: [[codes], [codes]]}             - complete every course of ONE sequence",
-    "  n_from_filter     {type, n, filter:{depts, minNumber, maxNumber, minCredits?, wOnly?, exclude?}}",
+    "  n_from_filter     {type, n, filter:{depts, minNumber, maxNumber, minCredits?, wOnly?, exclude?, include?}} - include lists courses that count even outside the dept/number range",
     "  track_n_of        {type, n, tracks: {trackName: [codes]}}           - n courses all from one track",
     "  breadth_outside_track {type, n, trackGroupId}                       - n courses from tracks other than the chosen one",
     "Course codes must match the catalog form: 'DEPT NNN' or 'DEPT NNNW' (e.g. 'CSC 172', 'PSCI 202W').",

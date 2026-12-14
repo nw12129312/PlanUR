@@ -8,6 +8,8 @@ import { listingsOf, familyUsed } from './crossList.js';
 
 function matchesFilter(course, filter) {
   if (!course) return false;
+  // Named courses that count even though they sit outside the dept/number range.
+  if (filter.include && filter.include.includes(course.id)) return true;
   if (filter.depts && !filter.depts.includes(course.dept)) return false;
   if (filter.minNumber != null && course.number < filter.minNumber) return false;
   if (filter.maxNumber != null && course.number > filter.maxNumber) return false;

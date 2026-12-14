@@ -8,7 +8,7 @@
   "departments": ["ME"],
   "status": "ACTIVE",
   "sourceUrl": "https://www.hajim.rochester.edu/me/undergraduate/major.html",
-  "sourcedOn": "2026-07-05",
+  "sourcedOn": "2026-12-14",
   "snapshot": "data-src/pages/me/me_undergraduate_major.html",
   "clustersRequired": 1,
   "allowedClusterDivisions": ["humanities", "social-sciences"],
@@ -24,10 +24,17 @@
   ],
   "requirementGroups": [
     {
+      "id": "found-phys",
+      "label": "Physics",
+      "rule": { "type": "sequence_one_of", "sequences": [
+        ["PHYS 121", "PHYS 122"], ["PHYS 113", "PHYS 122"], ["PHYS 141", "PHYS 142"]] },
+      "sourceQuote": "PHYS 122: Electricity and Magnetism; ... PHYS 121: Mechanics** ... PHYS 113 may be taken in place of PHYS 121 ... Students may also consider taking PHYS 141 and 142, the honors series."
+    },
+    {
       "id": "found-fixed",
-      "label": "Foundations (physics, EM, circuits)",
-      "rule": { "type": "all_of", "courses": ["PHYS 121", "PHYS 122", "OPT 210"] },
-      "sourceQuote": "PHYS 122: Electricity and Magnetism; ... PHYS 121: Mechanics; ... OPT 210: Circuits"
+      "label": "Circuits",
+      "rule": { "type": "all_of", "courses": ["OPT 210"] },
+      "sourceQuote": "OPT 210: Circuits"
     },
     {
       "id": "found-chem",
@@ -38,7 +45,10 @@
     {
       "id": "found-calc",
       "label": "Calculus & linear algebra",
-      "rule": { "type": "all_of", "courses": ["MATH 161", "MATH 162", "MATH 164", "MATH 165"] },
+      "rule": { "type": "sequence_one_of", "sequences": [
+        ["MATH 161", "MATH 162", "MATH 164", "MATH 165"],
+        ["MATH 141", "MATH 142", "MATH 143", "MATH 164", "MATH 165"],
+        ["MATH 171", "MATH 172", "MATH 173", "MATH 174"]] },
       "sourceQuote": "MATH 161: Calculus 1A; MATH 162: Calculus IIA; MATH 164: Multidimensional Calculus; MATH 165: Linear Algebra and Differential Equations",
       "note": "MATH 140-3 or 170-4 series may substitute for 161/162 per the page."
     },
@@ -55,17 +65,42 @@
       "id": "tech-elective",
       "label": "Technical elective",
       "rule": { "type": "n_from_filter", "n": 1,
-                "filter": { "depts": ["BME", "CSC", "CHEM", "ECE", "ME", "OPT", "MATH", "STAT"], "minNumber": 150, "maxNumber": 499 } },
+                "filter": { "depts": ["BME", "CSC", "CHEM", "ECE", "OPT", "MATH"], "minNumber": 200, "maxNumber": 499,
+                            "include": ["ME 102", "ME 103", "ME 104", "ME 104Q", "ME 106", "ME 107", "ME 107W", "ME 108",
+                                        "ME 145", "ME 146", "ME 190", "CSC 170", "CSC 171", "CSC 172", "CSC 173",
+                                        "ECE 112", "ECE 114", "ECE 140", "MATH 150", "STAT 212", "STAT 213",
+                                        "STAT 180", "STAT 190", "BME 101", "EAS 101", "CHE 150", "EAS 102",
+                                        "EAS 104", "ECE 101", "EAS 108", "OPT 101", "EAS 105"],
+                            "exclude": ["BME 201"] } },
       "sourceQuote": "Students are required to complete one technical elective ... Biomedical engineering - Any course at the 200 level or higher except BME 201; Computer science - 170-173 and any 200+; Chemistry - 113 and any 200+; Electrical and computer engineering - 112, 114, 140 and any 200+; Mechanical engineering - any course not otherwise required; Optics - any 200+; Math - 150 and any 200+; Statistics - 212 and 213",
-      "note": "NEEDS nuance: per-department floors vary; modeled as a broad engineering/science filter."
+      "note": "Usually ME 104 in the first year. Hajim intro courses (BME 101, CHE 150, ECE 101, OPT 101) count only if taken in the first two semesters. Any ME course not otherwise required also counts. STAT 180/190 are the current numbers for STAT 212/213."
     },
     {
       "id": "natural-science",
       "label": "Natural science elective",
       "rule": { "type": "n_from_filter", "n": 1,
-                "filter": { "depts": ["ASTR", "BIOL", "CHEM", "EESC", "MATH", "PHYS"], "minNumber": 100, "maxNumber": 499, "minCredits": 4 } },
+                "filter": { "depts": ["ASTR", "BIOL", "CHEM", "EESC", "MATH", "PHYS"], "minNumber": 200, "maxNumber": 499, "minCredits": 4,
+                            "include": ["ASTR 111", "ASTR 142", "BIOL 110", "BIOL 110L", "BIOL 111", "BIOL 111L", "BIOL 198",
+                                        "CHEM 132", "EESC 100", "EESC 101", "EESC 103", "EESC 105", "EESC 119",
+                                        "MATH 150", "PHYS 123", "PHYS 143"],
+                            "exclude": ["BIOL 214"] } },
       "sourceQuote": "All ME majors must complete one four-credit natural science course ... Astronomy - 111, 142 and any 200+; Biology - 110, 111, 198 and any 200+ EXCEPT BIO 214; Chemistry - 132 and any 200+; Earth and environmental science - ...; Math - 150 and any 200+; Physics - 103, 123, 143 and any 200+",
-      "note": "NEEDS nuance: per-department floors vary; modeled as a natural-science filter."
+      "note": "Listed lower-level courses plus any 200-level course in these areas (not BIOL 214)."
+    },
+    {
+      "id": "hum-soc",
+      "label": "Humanities/social science beyond the cluster",
+      "rule": { "type": "n_from_filter", "n": 1,
+                "filter": { "depts": ["ENGL", "HIST", "PHIL", "RELC", "MUSC", "ANTH", "PSCI", "ECON", "PSYC", "SOCI", "LING", "AHST", "BLST", "GSWS"],
+                            "minNumber": 100, "maxNumber": 399 } },
+      "sourceQuote": "All ME majors must complete a total of four courses in humanities and/or social sciences. Three of these courses must constitute an approved cluster ... The fourth course can be chosen from any humanities or social science discipline",
+      "note": "Software and computer courses cannot count. A humanities/social science second major or minor also satisfies this."
+    },
+    {
+      "id": "professional-writing",
+      "label": "Professional writing (WRTG 273)",
+      "rule": { "type": "all_of", "courses": ["WRTG 273"] },
+      "sourceQuote": "WRTG 105: Introduction to Collegiate Writing; WRTG 273: Communicating Your Professional Identity"
     }
   ],
   "upperLevelWriting": {

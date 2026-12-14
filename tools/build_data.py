@@ -151,6 +151,10 @@ CURATED_PREREQS = {
                  'note': 'Taken after intro biology per Biology BA page sequencing; verify.'},
     'BIOL 190': {'prereqs': [['BIOL 111L', 'BIOL 113L']], 'verified': False,
                  'note': 'Taken after intro biology per Biology BA page sequencing; verify.'},
+    # CDCS names only MATH 141, but the Optics major lists OPT 197 as a
+    # first-year course beside MATH 161/162, so any first calculus course counts.
+    'OPT 197': {'prereqs': [['MATH 141', 'MATH 161', 'MATH 171']], 'verified': False, 'override': True,
+                'note': 'CDCS cites MATH 141; MATH 161/171 accepted as the equivalent first calculus course. Confirm with the department.'},
 }
 
 # Course codes named as prerequisites in CDCS Public Notes / descriptions.
@@ -194,7 +198,7 @@ def expand_equivalent_prereqs(prereqs):
 def prereq_fields(code):
     cur = CURATED_PREREQS.get(code)
     parsed = CDCS_PREREQS.get(code)
-    if cur and cur.get('verified'):
+    if cur and (cur.get('verified') or cur.get('override')):
         src = cur
     elif parsed:
         src = parsed
@@ -358,9 +362,12 @@ cs_bs = {
     ],
     'upperLevelWriting': {
         'label': 'Two upper-level writing courses approved by the CS department',
-        'rule': {'type': 'n_from_filter', 'n': 2,
-                 'filter': {'depts': ['CSC'], 'minNumber': 200, 'maxNumber': 399, 'wOnly': True}},
-        'note': 'Commonly CSC 273W / CSC 299W; department-approved list governs.',
+        'rule': {'type': 'n_of', 'n': 2,
+                 'options': ['WRTG 273', 'WRTG 290B', 'CSC 273W', 'CSC 299W', 'CSC 391W', 'CSC 395H',
+                             'PHIL 235W', 'PHIL 243W', 'PHIL 244W', 'PHIL 246W', 'PHIL 247W',
+                             'PHIL 252W', 'PHIL 257W']},
+        'sourceQuote': 'The following courses are preapproved for satisfying this requirement: WRTG 273; WRTG 290B; CSC 273W; CSC 299W; CSC 391W; CSC 395H; PHIL 235W; PHIL 243W; PHIL 244W; PHIL 246W; PHIL 247W; PHIL 252W; PHIL 257W',
+        'note': 'Department pre-approved list (BS page, checked 2026-12-14).',
     },
 }
 
