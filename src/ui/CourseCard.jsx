@@ -112,7 +112,7 @@ function ReviewsLink({ courseId, href, iconOnly }) {
       title={label}
       onMouseDown={stop}
       onClick={stop}
-      className="chip-line gap-1 py-0.5 text-xs font-semibold text-ink-2 hover:text-ink hover:underline"
+      className="chip-line gap-1 py-0.5 text-xs font-normal text-ink-3 hover:text-ink hover:underline"
     >
       <Icon name="external" size="sm" />
       <span className="chip-text">Reviews</span>
@@ -145,11 +145,11 @@ function InstructorLink({ name, icon = false, fill = false }) {
       onClick={stop}
       title={instructorTitle(name, rec, exact)}
       aria-label={`${exact ? rmpAriaSummary(name, rec) : `Search RateMyProfessors for ${name}`} (opens in a new tab)`}
-      className={`chip-line gap-1 py-0.5 text-xs font-semibold text-ink-2 hover:text-ink hover:underline${fill ? ' w-full' : ''}`}
+      className={`chip-line gap-1 py-0.5 text-xs font-normal text-ink-3 hover:text-ink hover:underline${fill ? ' w-full' : ''}`}
     >
       {icon && <Icon name="user" size="sm" />}
       <span className={fill ? 'chip-text flex-1' : 'chip-text'}>{name}</span>
-      {line && <span className="tnum shrink-0 font-semibold text-ink-3">{line}</span>}
+      {line && <span className="tnum shrink-0 text-ink-3">{line}</span>}
     </a>
   );
 }
@@ -273,7 +273,7 @@ function MoreInstructors({ courseId, names, hidden }) {
           e.stopPropagation();
           setOpen((v) => !v);
         }}
-        className="chip-line min-h-6 cursor-pointer rounded py-0.5 text-xs font-semibold text-ink-3 hover:text-ink hover:underline"
+        className="chip-line min-h-6 cursor-pointer rounded py-0.5 text-xs font-normal text-ink-3 hover:text-ink hover:underline"
       >
         <span className="chip-text">{`+${hidden} more`}</span>
       </button>
@@ -304,7 +304,7 @@ function StatusControl({ courseId, status, grade, onSetStatus, onSetGrade }) {
         aria-label={`Status of ${courseId}`}
         value={status}
         onChange={(e) => onSetStatus(e.target.value)}
-        className={`status-select text-xs font-semibold ${STATUS_TONE[status]}`}
+        className={`status-select text-xs font-medium ${STATUS_TONE[status]}`}
       >
         {COURSE_STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
       </select>
@@ -356,10 +356,10 @@ export function CourseCard({ course: c, placed, uses = [], shortUses = false, vi
       title={title}
       style={{ transitionDuration: 'var(--dur)' }}
       data-status={placed ? status : undefined}
-      className={`@container/card group/course course-card rounded-md px-2 py-1.5 text-sm transition-colors ${
+      className={`@container/card group/course course-card ${placed ? 'rounded-none' : 'rounded-md'} px-2 py-1.5 text-sm transition-colors ${
         dropOver
           ? 'bg-accent-soft outline-2 outline-accent'
-          : placed ? 'bg-ground hover:bg-surface-2' : 'bg-surface hover:bg-surface-2'
+          : 'bg-transparent hover:bg-surface-2'
       } ${draggable ? 'cursor-grab active:cursor-grabbing' : ''}`}
     >
       <div className={`flex items-center gap-2 ${placed ? '@max-[539px]/card:items-start' : ''}`}>

@@ -194,7 +194,7 @@ export function CourseSearch({ data, plan, selectedPrograms, selectedClusters, p
                 // Equivalency groups are a decision point, not a filter result,
                 // so they sit on the pale ground like a semester does.
                 <section key={g.id}
-                  className="col-span-full rounded-lg bg-ground p-1.5">
+                  className="col-span-full rounded-lg bg-surface-2 p-1.5">
                   <header className="flex items-baseline justify-between gap-2 px-0.5 pb-1" title={g.description || ''}>
                     <span className="min-w-0 truncate text-[13px] font-semibold text-ink">{g.name}</span>
                     <span className="shrink-0 text-xs text-ink-3">pick one path</span>
