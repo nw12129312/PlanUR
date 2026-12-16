@@ -34,7 +34,7 @@ function MoveHereSlot({ empty, label, onDrop }) {
       className={`flex min-h-10 items-center justify-center rounded-md px-2 py-1.5 text-center text-xs transition ${
         over
           ? 'bg-accent-soft font-semibold text-accent'
-          : 'text-ink-3'
+          : empty ? 'bg-surface-2 text-ink-3' : 'text-ink-3'
       }`}
     >
       {over
@@ -52,8 +52,8 @@ function SemesterCard({ sem, data, plan, onDropOnCourse, onMoveToSemester, onRem
   return (
     <section
       aria-label={sem.label}
-      className={`group/sem flex min-w-0 flex-col gap-1.5 rounded-lg p-2 transition-colors ${
-        active ? 'bg-accent-soft' : 'bg-ground'
+      className={`group/sem flex min-w-0 flex-col gap-1.5 rounded-lg transition-colors ${
+        active ? 'bg-accent-soft p-2' : 'py-1'
       }`}
     >
       <header className="flex items-baseline gap-2">
@@ -61,7 +61,7 @@ function SemesterCard({ sem, data, plan, onDropOnCourse, onMoveToSemester, onRem
           type="button"
           onClick={onSetActive}
           title="Make this the target semester for the add button in course search"
-          className={`-mx-1 rounded-md px-1 text-sm font-bold transition ${
+          className={`-mx-1 rounded-md px-1 text-sm font-semibold transition ${
             active ? 'text-accent' : 'text-ink hover:text-accent'
           }`}
         >
@@ -98,7 +98,7 @@ function SemesterCard({ sem, data, plan, onDropOnCourse, onMoveToSemester, onRem
           {v.message}
         </SevChip>
       ))}
-      <div className="space-y-1">
+      <div className="">
         {sem.courseIds.map((cid) => {
           const c = data.courses[cid];
           if (!c) return null;
@@ -207,10 +207,10 @@ function TransferBucket({
   };
 
   return (
-    <section aria-label="AP / IB / transfer credit" className="pt-2">
+    <section aria-label="AP, IB and transfer credit" className="pt-2">
       <details className="group/xfer">
       <summary className="flex min-h-9 cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
-        <h3 className="label-caps">AP, IB and Transfer credit</h3>
+        <h3 className="label-caps">AP, IB and transfer credit</h3>
         <span className="flex-1" aria-hidden="true" />
         <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink-2">
           <Icon name="plus" size="sm" /> Add credit
@@ -308,7 +308,7 @@ function TransferBucket({
             else g.courses.forEach((t) => onRemoveTransfer(t.courseId));
           };
           return (
-            <div key={g.key} className="flex items-start justify-between gap-2 rounded-md bg-ground px-2.5 py-1.5">
+            <div key={g.key} className="flex items-start justify-between gap-2 rounded-md bg-surface-2 px-2.5 py-1.5">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                   <span className="text-[13px] font-semibold text-ink">{g.manual ? <span className="code">{g.title}</span> : g.title}</span>
@@ -434,12 +434,12 @@ export function SemesterGrid({ toolbar, data, plan, activeSemesterId, onSetActiv
         return (
           <section key={yi} aria-label={YEAR_NAMES[yi] || `Year ${yi + 1}`}>
             <div className="mb-1.5 flex items-baseline gap-2 px-0.5">
-              <h3 className="text-sm font-bold text-ink">
+              <h3 className="text-xs font-medium text-ink-3">
                 {YEAR_NAMES[yi] || `Year ${yi + 1}`}
               </h3>
               <span className="tnum text-xs text-ink-3">{yearCredits} cr</span>
             </div>
-            <div className={`grid grid-cols-1 gap-2 @min-[600px]:grid-cols-2${yearSems.length > 2 ? ' @min-[900px]:grid-cols-3' : ''}`}>
+            <div className={`grid grid-cols-1 gap-x-5 gap-y-3 @min-[600px]:grid-cols-2${yearSems.length > 2 ? ' @min-[900px]:grid-cols-3' : ''}`}>
               {yearSems.map((sem) => (
                 <SemesterCard
                   key={sem.id}

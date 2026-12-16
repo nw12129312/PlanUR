@@ -60,7 +60,7 @@ export function SemesterPicker({ course, plan, blocked, options, activeSemesterI
               )}
               <div className="space-y-2">
                 {years.map((group) => (
-                  <div key={group[0]?.id} className="rounded-lg bg-ground p-1">
+                  <div key={group[0]?.id} className="rounded-lg bg-surface-2 p-1">
                     {group.map((sem) => {
                       const o = byId.get(sem.id);
                       if (!o) return null;

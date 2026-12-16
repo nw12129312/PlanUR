@@ -1,4 +1,4 @@
-# Planur
+# PlanUR
 
 A degree planner for University of Rochester undergraduates. Pick your majors,
 minors and clusters, lay courses out across your semesters, and see a live audit
@@ -6,7 +6,7 @@ of every requirement as you go.
 
 **Live demo:** https://nw12129312.github.io/PlanUR/
 
-![Planur showing a Computer Science BS plan with the degree audit](docs/screenshot.png)
+![PlanUR showing a Computer Science BS plan with the degree audit](docs/screenshot.png)
 
 > Not an official degree audit. Requirements come from official UR pages and
 > anything unverified is flagged in the app. Confirm your plan with your adviser.

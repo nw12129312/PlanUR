@@ -46,7 +46,7 @@ export function checkPrerequisites(plan, data) {
         out.push(v(
           c.prereqsVerified ? 'PREREQ_ORDER' : 'PREREQ_UNVERIFIED', sev,
           inSame
-            ? `${cid}: prerequisite (${names}) is scheduled in the same semester - it must come earlier.`
+            ? `${cid}: prerequisite (${names}) is in the same semester, but it has to come earlier.`
             : `${cid}: prerequisite (${names}) is not scheduled in any earlier semester.` +
               (c.prereqNote ? ` Note: ${c.prereqNote}` : ''),
           { courseId: cid, semesterId: sem.id },
@@ -74,11 +74,11 @@ export function checkOfferingSemester(plan, data) {
       }
       if (!c.offeredVerified) {
         out.push(v('OFFERING_UNVERIFIED', 'info',
-          `${cid}: no harvested CDCS schedule data; cannot confirm it runs in ${sem.term}.`,
+          `${cid}: no schedule data, so it can't be confirmed for ${sem.term}.`,
           { courseId: cid, semesterId: sem.id }));
       } else if (!c.offered.includes(sem.term)) {
         out.push(v('OFFERING_TERM', 'warning',
-          `${cid} was not scheduled in ${sem.term} in harvested CDCS terms (ran: ${c.offered.join(', ') || 'n/a'}).`,
+          `${cid} didn't run in ${sem.term} in recent schedules (ran: ${c.offered.join(', ') || 'n/a'}).`,
           { courseId: cid, semesterId: sem.id }));
       }
     }
@@ -99,7 +99,7 @@ export function checkCreditLoad(plan, data, max = 18, min = 12) {
         { semesterId: sem.id }));
     } else if (credits < min && sem.term !== 'summer') {
       out.push(v('LOAD_MIN', 'warning',
-        `${sem.label}: ${credits} credit hours is below full-time (${min}).`,
+        `${sem.label}: ${credits} credit hours is below full time (${min}).`,
         { semesterId: sem.id }));
     }
   }
@@ -239,12 +239,12 @@ export function checkClusterRules(plan, data, progress) {
     if (assignedCount >= data.policy.clusterMinCourses &&
         cr.uniqueCount < data.policy.clusterUniqueCoursesMin) {
       out.push(v('CLUSTER_UNIQUE_TWO', 'error',
-        `Cluster "${cl.name}": only ${cr.uniqueCount} of its courses are unique (not shared with a major/minor/other cluster); at least 2 must be.`,
+        `Cluster "${cl.name}": only ${cr.uniqueCount} of its courses aren't shared with a major, minor or other cluster; at least 2 must not be.`,
         { clusterId: cl.id }));
     }
     if (cr.status === 'PARTIAL_PARSE') {
       out.push(v('CLUSTER_PARTIAL_PARSE', 'info',
-        `Cluster "${cl.name}" uses a non-standard completion rule; verify against the official listing.`,
+        `Cluster "${cl.name}" has an unusual completion rule; check it against the official listing.`,
         { clusterId: cl.id }));
     }
   }
@@ -321,7 +321,7 @@ export function checkCompletion(plan, data, progress) {
     const p = ctx.programById.get(r.programId);
     if (r.needsData) {
       out.push(v('PROGRAM_NEEDS_DATA', 'warning',
-        `Full requirements for ${p.name} (${p.degree}) are not yet loaded; progress cannot be checked. Source: ${p.sourceUrl}`,
+        `Full requirements for ${p.name} (${p.degree}) haven't been entered yet, so progress can't be checked. Source: ${p.sourceUrl}`,
         { programId: p.id }));
       continue;
     }
@@ -355,7 +355,7 @@ export function checkCompletion(plan, data, progress) {
   if (!prog.pwr.satisfied) {
     if (prog.pwr.transferOnly) {
       out.push(v('PWR_TRANSFER', 'warning',
-        'WRTG 105 appears only as AP/IB/transfer credit; confirm PWR satisfaction with the College.', {}));
+        'WRTG 105 appears only as AP, IB or transfer credit. Confirm with the College that it satisfies the Primary Writing Requirement.', {}));
     } else {
       out.push(v('PWR_REQUIRED', 'info',
         'Primary Writing Requirement not yet planned (WRTG 105 / 105E / 105A+105B).', {}));
@@ -405,7 +405,7 @@ export function checkCompletion(plan, data, progress) {
     const urShare = 1 - transferred.length / counted.size;
     if (urShare < minPct / 100) {
       out.push(v('HOME_INSTITUTION_MIN', 'warning',
-        `${p.name} (${p.degree}): ${transferred.length} of ${counted.size} non-ancillary requirement courses are transfer credit (${transferred.join(', ')}); at least ${minPct}% must be UR courses.`,
+        `${p.name} (${p.degree}): ${transferred.length} of ${counted.size} requirement courses outside allied fields are transfer credit (${transferred.join(', ')}); at least ${minPct}% must be UR courses.`,
         { programId: p.id, courseIds: transferred }));
     }
   }

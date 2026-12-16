@@ -18,7 +18,7 @@ export function SaveStatus({ status, sync, backend }) {
     icon = 'warning';
     title = 'This browser blocked saving. Changes last until you close the tab.';
   } else if (sync === 'offline') {
-    text = 'Saved here, will sync';
+    text = 'Saved on this device';
     tone = 'text-warn';
     icon = 'warning';
     title = "Your account couldn't be reached. Changes are saved on this device and sync when you're back online.";

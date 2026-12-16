@@ -276,8 +276,8 @@ function RequirementRow({ group: g, program, data, placedSet, onAutoFill, onPick
         )}
         {spec.kind === 'filter' && (
           <p className="text-xs leading-snug text-ink-2">
-            {spec.filterText}. Use the <span className="font-semibold">requirement filter</span> in Find
-            courses to list them.
+            {spec.filterText}. Use the <span className="font-semibold">requirement filter</span> in the
+            catalog to list them.
           </p>
         )}
         {spec.kind === 'breadth' && (

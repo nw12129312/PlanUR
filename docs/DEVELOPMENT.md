@@ -86,8 +86,8 @@ Firebase is configured (the `VITE_FIREBASE_*` values in `.env.example`, plus
 3. In `tools/build_data.py`, replace the matching placeholder (same `id`) or
    append to the programs list. Courses referenced by hand-entered lists that
    aren't in the harvested schedules become flagged stubs automatically.
-4. `python3 tools/build_data.py && python3 tools/validate_programs.py && npm test`
-   — the linter must report 0 errors; its stub warnings are your verify list.
+4. `python3 tools/build_data.py && python3 tools/validate_programs.py && npm test`.
+   The linter must report 0 errors; its stub warnings are your verify list.
 5. `npm run build && python3 tools/make_embed.py`, then redeploy.
 6. `python3 tools/coverage.py` to refresh the coverage table.
 
@@ -111,7 +111,7 @@ Firebase is configured (the `VITE_FIREBASE_*` values in `.env.example`, plus
 }
 ```
 
-### Program (`src/data/programs.json`) — see `data-src/TEMPLATE.program.json`
+### Program (`src/data/programs.json`): see `data-src/TEMPLATE.program.json`
 
 Key fields: `type` (major/minor), `division`, `departments`, `status`
 (`ACTIVE` | `NEEDS_DATA_ENTRY`), `clustersRequired` (1 for the Hajim exception
@@ -145,37 +145,37 @@ WRTG/AP-IB/transfer exclusions), PWR satisfaction combos, credit-load bounds.
 
 ## Equivalency groups
 
-`src/data/equivalency_groups.json` models "A **instead of** B" alternatives —
+`src/data/equivalency_groups.json` models "A **instead of** B" alternatives,
 never prerequisites. Each group has paths; a plan may follow at most one path
 per group, and a resolved group counts as **one** fulfillment of its
 `satisfiesPrereqLevel` tag regardless of which path was taken.
 
-Sourced groups (ACTIVE): **Calculus sequence** — MATH 141-143 / 161-162 /
+Sourced groups (ACTIVE): **Calculus sequence**: MATH 141-143 / 161-162 /
 Honors 171-172 (from the CS BS page's "Either MATH 14x, MATH 16x, or MATH 17x
 sequence"; note this replaces the project spec's illustrative "MATH 171 alone"
 with the sourced sequence, so the honors terminal course is MATH 172);
-**Introductory biology** — BIOL 110L-111L / 112L-113L (Biology BA page);
-**Organic chemistry I** (`orgo_sequence_complete`) — CHEM 203+207 /
+**Introductory biology**: BIOL 110L-111L / 112L-113L (Biology BA page);
+**Organic chemistry I** (`orgo_sequence_complete`): CHEM 203+207 /
 first-year CHEM 171+173 (Biology pages); **Intro physics**
-(`physics_intro_complete`) — PHYS 113 / 121 / honors 141 (judgment call:
+(`physics_intro_complete`): PHYS 113 / 121 / honors 141 (judgment call:
 sourced from the Biology pages' "one of the following physics I courses",
-not from the Physics department's own page — see comment in build_data.py).
+not from the Physics department's own page; see the comment in build_data.py).
 Biology's calculus requirement is a Calc-I-level `n_of` (one course), NOT the
-sequence-complete level tag — the calc-sequence group still guards against
+sequence-complete level tag; the calc-sequence group still guards against
 mixing 141/161/171 paths, unmodified. Intro chemistry / statistics remain
 `NEEDS_DATA_ENTRY` with empty paths until confirmed against a source.
 
 Engine (`src/engine/equivalency.js`, all pure):
 
-- `checkEquivalencyConflicts(plan, equivalencyGroups)` — flags any plan whose
+- `checkEquivalencyConflicts(plan, equivalencyGroups)` flags any plan whose
   placed courses (transfer credit included) can't be explained by a single
   path; one violation per conflicting course so each card shows it inline.
   Runs inside `checkAll`, so it fires on every add/remove/move like every
   other check.
 - `checkPrerequisites` now resolves `"level:<tag>"` prereq entries: satisfied
   when the terminal course of any one path of the matching group is placed
-  earlier (MATH 143 **or** MATH 172 — either, not both, not neither).
-- `conflictForAdd(plan, courseId, groups)` — the blocking pre-check the UI
+  earlier (MATH 143 **or** MATH 172: either, not both, not neither).
+- `conflictForAdd(plan, courseId, groups)` is the blocking pre-check the UI
   runs before a manual add: cross-path adds are refused with an explanation
   ("MATH 171 already commits your Calculus sequence to the Honors path…")
   instead of a red border after the fact.
@@ -183,13 +183,13 @@ Engine (`src/engine/equivalency.js`, all pure):
 Auto-generate treats groups as hard constraints: any locked, manual, or
 transfer course from a group resolves the whole group's path choice, and
 cross-path courses become ineligible. When a genuine choice exists, the
-generator resolves it once, deterministically — next course offered this term,
-then lighter total credits — or prefers `accelerated: true` paths when the
+generator resolves it once, deterministically (next course offered this term,
+then lighter total credits), or prefers `accelerated: true` paths when the
 "Prefer accelerated paths" toggle is on. The chosen path is traceable in the
 placement reasons ("… · Calculus sequence: MATH 161-162 path") and in a
 generation note; retry backtracking can switch paths if a choice proves
 invalid. In course search, group members display together under a
-"⇌ alternatives — choose one path" section, labeled by path, and every member
+"choose one path" section, labeled by path, and every member
 course carries a group badge on its card.
 
 ## Auto-generate
@@ -198,13 +198,13 @@ course carries a group badge on its card.
 maxLoad, maxRetries })` → `{ plan, placements, warnings, infeasible, violations,
 attempts }`. It is pure and re-implements no rules: requirement status comes
 from `computeProgress()`, candidates from `candidates.js` (shared with the
-search UI), and every generated plan is accepted only after `checkAll()` — the
+search UI), and every generated plan is accepted only after `checkAll()`, the
 same validators the UI runs.
 
 How a pass works:
 
 1. Strip removable courses (unlocked + in scope; locked and manual courses are
-   never touched — legacy plans without `courseMeta` default to locked).
+   never touched; legacy plans without `courseMeta` default to locked).
 2. Rebuild the requirement ledger **each semester** from real engine progress,
    so the scheduler can't drift from what the validators count. Missing
    prerequisite chains are pulled in as `Prerequisite for X` support entries.
@@ -221,7 +221,7 @@ How a pass works:
    prerequisite support, PWR) is marked `mandatory` and is never banned, and no
    ban may leave a requirement group with fewer surviving options than it needs.
    If retries exhaust, the best partial plan is returned with its remaining
-   violations listed — never silently.
+   violations listed, never silently.
 5. Anything unplaceable is reported with a diagnosis: the blocking prerequisite
    chain ("CSC 171 → CSC 172 → CSC 173 … start it by semester N"), an offering
    mismatch, or a capacity limit. Compound cluster options ("CHIN 114 and 115")
@@ -229,19 +229,19 @@ How a pass works:
 
 **Course order follows published prerequisites.** A course may not sit in the
    same semester as, or earlier than, a prerequisite it lists. Catalog numbers
-   within a department are not treated as an ordering rule — UR numbering is
+   within a department are not treated as an ordering rule. UR numbering is
    only a convention, and the CDCS prereq scrape is the source of truth.
 
 Scopes: `{kind:'all'}` (everything unlocked) · `{kind:'fromSemester', index}`
 (earlier semesters untouched) · `{kind:'program', programId}` (only courses used
 solely by that program) · `{kind:'group', programId, groupId}` (purely additive
-single-gap fill — the checklist's "⚡ fill" buttons).
+single-gap fill, from the checklist's "⚡ fill" buttons).
 
 Every auto-placed course carries `courseMeta[cid] = { source:'auto',
 locked:false, reason }`; the reason shows as a ⚡ tag on the card. Manual
 adds/drags are `source:'manual', locked:true`. Locks toggle per card (🔒), or
 globally via Lock all / Unlock all. Results are applied through a diff modal
-(added / moved / removed, each individually accept-or-rejectable) — generation
+(added / moved / removed, each individually accept-or-rejectable); generation
 never mutates the plan directly.
 
 ## Course status, grades and GPA
@@ -292,7 +292,7 @@ after each edit. Optional Google sign-in sync sits on top of this in
 `src/storage/account.js`.
 
 API: `savePlan(userId, plan)`, `loadPlan(userId, planId)`, `listPlans(userId)`,
-`deletePlan(userId, planId)`, `duplicatePlan(userId, planId)` — every
+`deletePlan(userId, planId)`, `duplicatePlan(userId, planId)`: every
 plan-related function takes `userId` first, defaulting to the `LOCAL_USER`
 placeholder, so real multi-user accounts later change no signatures. Bundled
 data is served by `getPrograms()`, `getCourses()`, `getEquivalencyGroups()`
@@ -315,21 +315,21 @@ mid-session (`storageStatus()` / `subscribeStorageStatus()`).
 
 Also flagged in-app.
 
-- Biomedical engineering total credit hours — the project spec said 131, but the **official BME requirements page states 132**; the app uses the sourced 132.
-- Biology BA diversification electives — official list "varies by semester"; modeled as a
+- Biomedical engineering total credit hours: the project spec said 131, but the **official BME requirements page states 132**; the app uses the sourced 132.
+- Biology BA diversification electives: official list "varies by semester"; modeled as a
   filter (BIOL/BCH/MBI/NSCI 200+) and labeled NEEDS VERIFICATION.
-- PSC BA team-learning group — modeled as PSCI/INTR 380–399 filter, labeled NEEDS VERIFICATION.
+- PSC BA team-learning group: modeled as PSCI/INTR 380–399 filter, labeled NEEDS VERIFICATION.
 - Cluster home-department normalization (`H1ENG…` → ENGL) uses a rename table in
   `tools/build_data.py`; verify the mapping if the own-department rule matters for an edge case.
 - Offering terms reflect what actually ran in 2025–26, so offering violations are
-  **warnings**, not errors — patterns change year to year.
+  **warnings**, not errors, because patterns change year to year.
 - Per-major double-major overlap overrides currently set for HLS and IPA (cap 2); add others as discovered.
-- **Divisional coverage — Engineering question (NEEDS_VERIFICATION):** the
+- **Divisional coverage, Engineering question (NEEDS_VERIFICATION):** the
   selection-time coverage check (`src/engine/coverage.js`) warns when the
   chosen major/minor/cluster combination doesn't collectively touch
   Humanities, Social Sciences, and Natural Sciences (policy citation in the
   file header). Whether the **Engineering** division satisfies the Natural
-  Sciences slot is **not confirmed** against UR policy — the check currently
+  Sciences slot is **not confirmed** against UR policy. The check currently
   treats Engineering as its own category (flip
   `ENGINEERING_SATISFIES_NATURAL_SCIENCES` once confirmed), so engineering
   majors may see an advisory warning that doesn't apply to them. The warning
