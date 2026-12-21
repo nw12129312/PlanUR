@@ -1,18 +1,18 @@
 {
  "builtOn": "2026-07-03",
  "counts": {
-  "courses": 6178,
-  "stubCourses": 702,
+  "courses": 6187,
+  "stubCourses": 700,
   "clusters": 198,
   "programs": 187,
   "activePrograms": 186,
   "equivalencyGroups": 16,
   "activeEquivalencyGroups": 16,
-  "crossListFamilies": 950,
-  "notRecentlyOffered": 648,
+  "crossListFamilies": 951,
+  "notRecentlyOffered": 646,
   "examCredit": 35
  },
- "catalogHarvestedOn": "2026-11-26",
+ "catalogHarvestedOn": "2026-12-21",
  "offeringWindow": {
   "start": "2023-fall",
   "terms": [
