@@ -5,27 +5,27 @@
 export const RULES = {
   PREREQ_ORDER: {
     title: 'Prerequisite ordering',
-    text: 'A course cannot be scheduled before (or in the same semester as) its prerequisites.',
+    text: 'A course has to come after its prerequisites, not before them or in the same semester.',
   },
   PREREQ_UNVERIFIED: {
     title: 'Unverified prerequisite',
-    text: 'This prerequisite was inferred from official sequence descriptions but not stated verbatim on a fetched page. Verify with the department.',
+    text: 'This prerequisite comes from the department\'s sequence description, not a stated prerequisite. Check with the department.',
   },
   OFFERING_TERM: {
     title: 'Offering term',
-    text: 'The course was not scheduled in this term in harvested CDCS terms (including summer). Offering patterns can change year to year.',
+    text: 'The course didn\'t run in this term in the recent schedules we have from the Registrar (CDCS). Offerings can change from year to year.',
   },
   OFFERING_INACTIVE: {
     title: 'Not offered recently',
-    text: 'The course has no sections in any harvested CDCS term from the last few academic years. It may have been discontinued or renumbered.',
+    text: 'The course has had no sections in the Registrar\'s schedules (CDCS) for the last few academic years. It may have been dropped or renumbered.',
   },
   OFFERING_UNVERIFIED: {
     title: 'Offering unverified',
-    text: 'No schedule data was sourced for this course, so term placement cannot be checked.',
+    text: 'We have no schedule data for this course, so its term can\'t be checked.',
   },
   LOAD_MIN: {
     title: 'Under full-time load',
-    text: 'Fewer than 12 credit hours in a fall/spring semester is below full-time status.',
+    text: 'Fewer than 12 credit hours in a fall or spring semester is below full time.',
   },
   LOAD_MAX: {
     title: 'Credit overload',
@@ -37,7 +37,7 @@ export const RULES = {
   },
   EQUIV_CONFLICT: {
     title: 'Equivalent-path conflict',
-    text: 'These courses are alternative paths to the same requirement ("A instead of B"), not stackable courses. A plan may follow only one path per equivalency group.',
+    text: 'These courses are alternative paths to the same requirement, so a plan can follow only one of them.',
   },
   OVERLAP_MAJOR_MAJOR: {
     title: 'Double-major overlap cap',
@@ -57,7 +57,7 @@ export const RULES = {
   },
   CLUSTER_UNIQUE_TWO: {
     title: 'Cluster uniqueness',
-    text: 'At least 2 of the 3 courses in a cluster must be unique - not used toward any major, minor, or other cluster.',
+    text: 'At least 2 of the 3 courses in a cluster can\'t be used toward any major, minor or other cluster.',
   },
   CLUSTER_DIVISION: {
     title: 'Cluster division',
@@ -65,7 +65,7 @@ export const RULES = {
   },
   CLUSTER_DIVISION_DISTINCT: {
     title: 'Distinct cluster divisions',
-    text: 'When two clusters are required, they must cover the two divisions outside the major - not the same division twice.',
+    text: 'When two clusters are required, they must cover both divisions outside the major.',
   },
   CLUSTER_OWN_DEPT: {
     title: "Own department's cluster",
@@ -105,7 +105,7 @@ export const RULES = {
   },
   PWR_TRANSFER: {
     title: 'PWR via transfer credit',
-    text: 'WRTG 105 placed in the AP/IB/transfer bucket does not clearly satisfy the Primary Writing Requirement; confirm with the College.',
+    text: 'WRTG 105 listed as AP, IB or transfer credit may not satisfy the Primary Writing Requirement. Confirm with the College.',
   },
   ULW_REQUIRED: {
     title: 'Upper-level writing',
@@ -113,11 +113,11 @@ export const RULES = {
   },
   PROGRAM_NEEDS_DATA: {
     title: 'Requirements not loaded',
-    text: 'Full requirements for this program have not been entered yet; progress cannot be computed. See the source link on the program card.',
+    text: 'This program\'s requirements haven\'t been entered yet, so progress can\'t be checked. The program card links to the official page.',
   },
   CLUSTER_PARTIAL_PARSE: {
     title: 'Cluster partially parsed',
-    text: 'This cluster uses a non-standard requirement format; the course list is present but the completion rule shown is approximate. Check the official listing.',
+    text: 'This cluster has an unusual requirement format. The course list is complete, but the completion rule shown is approximate. Check the official listing.',
   },
   PROGRAM_TOTAL_COURSES: {
     title: 'Program course total',
@@ -133,15 +133,15 @@ export const RULES = {
   },
   AP_IB_MAJOR_EXCLUDED: {
     title: 'AP/IB credit excluded from this major',
-    text: 'This program grants only general credit for AP/IB exam scores - AP/IB-bucket courses can never satisfy its major or minor requirements.',
+    text: 'This program gives only general credit for AP and IB scores, so AP and IB courses never count toward its major or minor requirements.',
   },
   HOME_INSTITUTION_MIN: {
     title: 'Transfer share of the major',
-    text: 'UR courses must fulfill at least half of the requirements in this concentration (ancillary-field courses are exempt from this restriction).',
+    text: 'UR courses must fulfill at least half of the requirements in this concentration (courses in allied fields are exempt).',
   },
   MAJOR_GPA_MIN: {
     title: 'Major GPA below minimum',
-    text: 'Students must maintain a grade point average of at least 2.0 in the courses submitted for the major (UR Undergraduate Bulletin, probation rules). Some programs exclude allied/ancillary field courses. Grades are student-entered and unofficial.',
+    text: 'Students must maintain a grade point average of at least 2.0 in the courses submitted for the major (UR Undergraduate Bulletin, probation rules). Some programs leave out allied-field courses. Grades are student-entered and unofficial.',
   },
   CUMULATIVE_GPA_MIN: {
     title: 'Cumulative GPA below 2.0',
@@ -153,7 +153,7 @@ export const RULES = {
   },
   UNVERIFIED_COURSE_DATA: {
     title: 'Unverified course data',
-    text: 'Credits/offering data for this course was not found in the sourced schedules; defaults are assumed and flagged.',
+    text: 'This course isn\'t in the schedules we have, so its credits and terms are assumed.',
   },
 };
 

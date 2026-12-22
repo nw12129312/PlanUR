@@ -12,12 +12,12 @@ export function ClearPlanModal({ planName, onCancel, onConfirm }) {
   }, [onCancel]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
-      role="alertdialog" aria-modal="true" aria-labelledby="clear-plan-title" aria-describedby="clear-plan-body"
-      onClick={onCancel}>
-      <div className="w-full max-w-md rounded-lg bg-surface p-6 shadow-lg" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      role="alertdialog" aria-modal="true" aria-labelledby="clear-plan-title" aria-describedby="clear-plan-body">
+      <button type="button" tabIndex={-1} aria-hidden="true" className="absolute inset-0 cursor-default bg-black/40" onClick={onCancel} />
+      <div className="relative w-full max-w-md rounded-lg bg-surface p-6 shadow-lg">
         <h2 id="clear-plan-title" className="display mb-1 flex items-center gap-2 text-xl text-ink">
-          <Icon name="warning" size="md" className="text-bad" /> Are you sure?
+          <Icon name="warning" size="md" className="text-bad" /> Clear this plan?
         </h2>
         <p id="clear-plan-body" className="text-sm leading-snug text-ink-2">
           This clears everything in <span className="font-semibold text-ink">{planName || 'this plan'}</span>:

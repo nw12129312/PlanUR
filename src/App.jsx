@@ -778,8 +778,10 @@ export default function App() {
             />
           </div>
 
+          {/* Sticky beside the schedule on wide screens, so the audit stays in view
+              while scrolling through the semesters. */}
           {auditOpen && (
-            <aside className="w-full overflow-hidden">
+            <aside className="w-full overflow-hidden lg:sticky lg:top-16 lg:max-h-[calc(100vh-5rem)] lg:overflow-y-auto">
               <Checklist data={DATA} plan={plan} progress={progress} violations={violations} clustersNeeded={clustersNeeded}
                 onAutoFill={autoFillGroup}
                 placedSet={placedSet}

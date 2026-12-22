@@ -88,9 +88,9 @@ export function divisionalCoverageForPlan(plan, data) {
       : `${miss.slice(0, -1).join(', ')} or ${miss[miss.length - 1]} programs`;
     message =
       `Your current selections (${names}) don't include ${missText}. ` +
-      `UR's curriculum generally expects coverage across Humanities, Social Sciences, and Natural Sciences.`;
+      `The College asks for work in all three divisions: Humanities, Social Sciences and Natural Sciences.`;
     if (parts.some((x) => x.division === 'engineering') && result.missingDivisions.includes('natural-sciences')) {
-      message += ' Note: whether Engineering programs satisfy the Natural Sciences division is unverified - check with your adviser.';
+      message += ' It isn\'t confirmed whether an Engineering program covers Natural Sciences, so check with your adviser.';
     }
   }
 

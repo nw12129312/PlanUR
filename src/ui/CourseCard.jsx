@@ -75,7 +75,7 @@ function detailsTitle(c) {
   if (c.prereqNote) parts.push(`Note: ${c.prereqNote}`);
   if (c.description) parts.push(c.description);
   if (c.notRecentlyOffered) parts.push(notRecentlyOfferedMessage(c, offeringWindow));
-  if (c.stub) parts.push('Stub entry: known only from the cluster listing; credits/terms not yet sourced.');
+  if (c.stub) parts.push('Known only from a cluster listing, so its credits and terms are assumed.');
   return parts.join('\n');
 }
 
@@ -112,7 +112,7 @@ function ReviewsLink({ courseId, href, iconOnly }) {
       title={label}
       onMouseDown={stop}
       onClick={stop}
-      className="chip-line gap-1 py-0.5 text-xs font-semibold text-ink-2 hover:text-ink hover:underline"
+      className="chip-line gap-1 py-0.5 text-xs font-normal text-ink-3 hover:text-ink hover:underline"
     >
       <Icon name="external" size="sm" />
       <span className="chip-text">Reviews</span>
@@ -145,11 +145,11 @@ function InstructorLink({ name, icon = false, fill = false }) {
       onClick={stop}
       title={instructorTitle(name, rec, exact)}
       aria-label={`${exact ? rmpAriaSummary(name, rec) : `Search RateMyProfessors for ${name}`} (opens in a new tab)`}
-      className={`chip-line gap-1 py-0.5 text-xs font-semibold text-ink-2 hover:text-ink hover:underline${fill ? ' w-full' : ''}`}
+      className={`chip-line gap-1 py-0.5 text-xs font-normal text-ink-3 hover:text-ink hover:underline${fill ? ' w-full' : ''}`}
     >
       {icon && <Icon name="user" size="sm" />}
       <span className={fill ? 'chip-text flex-1' : 'chip-text'}>{name}</span>
-      {line && <span className="tnum shrink-0 font-semibold text-ink-3">{line}</span>}
+      {line && <span className="tnum shrink-0 text-ink-3">{line}</span>}
     </a>
   );
 }
@@ -243,7 +243,7 @@ function MoreInstructors({ courseId, names, hidden }) {
         role="dialog"
         aria-label={`All ${names.length} instructors for ${courseId}`}
         tabIndex={-1}
-        className="fixed z-[70] max-h-72 overflow-auto rounded-md border border-line bg-surface p-2 shadow-lg outline-none"
+        className="fixed z-[70] max-h-72 overflow-auto rounded-md border border-line bg-surface p-2 shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         style={{ left: pos.left, width: pos.width, top: pos.top, bottom: pos.bottom }}
       >
         <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
@@ -273,7 +273,7 @@ function MoreInstructors({ courseId, names, hidden }) {
           e.stopPropagation();
           setOpen((v) => !v);
         }}
-        className="chip-line min-h-6 cursor-pointer rounded py-0.5 text-xs font-semibold text-ink-3 hover:text-ink hover:underline"
+        className="chip-line min-h-6 cursor-pointer rounded py-0.5 text-xs font-normal text-ink-3 hover:text-ink hover:underline"
       >
         <span className="chip-text">{`+${hidden} more`}</span>
       </button>
@@ -299,18 +299,22 @@ function gradeOptionLabel(g) {
 function StatusControl({ courseId, status, grade, onSetStatus, onSetGrade }) {
   const stop = (e) => e.stopPropagation();
   return (
-    <span className="chip-line gap-1.5 py-0.5" onMouseDown={stop} onClick={stop}>
+    <span className="chip-line gap-1.5 py-0.5">
       <select
         aria-label={`Status of ${courseId}`}
+        onMouseDown={stop}
+        onClick={stop}
         value={status}
         onChange={(e) => onSetStatus(e.target.value)}
-        className={`status-select text-xs font-semibold ${STATUS_TONE[status]}`}
+        className={`status-select text-xs font-medium ${STATUS_TONE[status]}`}
       >
         {COURSE_STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
       </select>
       {status === 'completed' && (
         <select
           aria-label={`Grade in ${courseId}`}
+          onMouseDown={stop}
+          onClick={stop}
           value={grade || ''}
           onChange={(e) => onSetGrade(e.target.value || null)}
           className={`status-select text-xs font-semibold ${grade ? 'text-ink' : 'text-ink-3'}`}
@@ -356,16 +360,21 @@ export function CourseCard({ course: c, placed, uses = [], shortUses = false, vi
       title={title}
       style={{ transitionDuration: 'var(--dur)' }}
       data-status={placed ? status : undefined}
-      className={`group/course course-card rounded-md px-2 py-1.5 text-sm transition-colors ${
+      className={`@container/card group/course course-card ${placed ? 'rounded-none' : 'rounded-md'} px-2 py-1.5 text-sm transition-colors ${
         dropOver
           ? 'bg-accent-soft outline-2 outline-accent'
-          : 'bg-surface hover:bg-surface-2'
+          : 'bg-transparent hover:bg-surface-2'
       } ${draggable ? 'cursor-grab active:cursor-grabbing' : ''}`}
     >
-      <div className="flex items-center gap-2">
-        <span className="code min-w-[4.75rem] shrink-0 whitespace-nowrap text-ink">{c.id}</span>
+      <div className={`flex items-center gap-2 ${placed ? '@max-[539px]/card:items-start' : ''}`}>
+        {/* Code and title share the first line. On a narrow card they take the
+            whole line and the tags and status drop below; on a wide card the
+            tags follow the title on the same line. */}
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-0.5">
-          <span className={`min-w-0 text-[13px] leading-snug text-ink-2 ${placed ? 'max-w-full truncate' : 'line-clamp-2 flex-1'}`}>{c.title}</span>
+          <span className={`flex min-w-0 items-baseline gap-2 ${placed ? 'basis-full @min-[540px]/card:basis-auto @min-[540px]/card:max-w-full' : 'flex-1'}`}>
+            <span className="code shrink-0 whitespace-nowrap text-ink @min-[540px]/card:min-w-[4.75rem]">{c.id}</span>
+            <span className={`min-w-0 text-[13px] leading-snug text-ink-2 ${placed ? 'truncate' : 'line-clamp-2'}`}>{c.title}</span>
+          </span>
           {/* What the course counts toward, and anything wrong with it, sits
               beside the title; the bottom row is kept for instructors and
               reviews. Tags stay on one scrollable line rather than wrapping. */}
@@ -391,7 +400,7 @@ export function CourseCard({ course: c, placed, uses = [], shortUses = false, vi
                 </Tag>
               )}
               {c.notRecentlyOffered && <NotOfferedTag course={c} />}
-              {c.stub && <Tag tone="warn" title="Known only from the cluster listing; credits and terms not yet sourced.">Unverified</Tag>}
+              {c.stub && <Tag tone="warn" title="Known only from a cluster listing, so its credits and terms are assumed.">Unverified</Tag>}
               {/* One chip per distinct rule. Department-ordering fires once per
                   course pair, so an unfiltered map stacked four identical amber
                   chips on a single card. */}
