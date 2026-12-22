@@ -31,11 +31,11 @@ export function SemesterPicker({ course, plan, blocked, options, activeSemesterI
   const anyAllowed = options.some((o) => o.allowed);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
-      role="dialog" aria-modal="true" aria-labelledby="semester-picker-title" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      role="dialog" aria-modal="true" aria-labelledby="semester-picker-title">
+      <button type="button" tabIndex={-1} aria-hidden="true" className="absolute inset-0 cursor-default bg-black/40" onClick={onClose} />
       <div ref={dialogRef}
-        className="flex max-h-[85vh] w-full max-w-md flex-col overflow-hidden rounded-lg bg-surface shadow-lg"
-        onClick={(e) => e.stopPropagation()}>
+        className="relative flex max-h-[85vh] w-full max-w-md flex-col overflow-hidden rounded-lg bg-surface shadow-lg">
         <div className="px-5 pt-4 pb-2">
           <h2 id="semester-picker-title" className="text-lg font-semibold text-ink">Add {course.id}</h2>
           <p className="text-[13px] text-ink-2">{course.title} · {course.credits} cr</p>

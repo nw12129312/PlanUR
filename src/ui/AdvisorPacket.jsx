@@ -99,7 +99,7 @@ export function AdvisorPacket({
           ))}
           {clusters.map((c) => (
             <li key={c.id}>
-              <strong>Cluster:</strong> {c.name} ({c.id} · {c.homeDept} · {c.division.replace(/-/g, ' ')})
+              <strong>Cluster:</strong> {c.name} ({c.id}, {c.homeDept}, {c.division.replace(/-/g, ' ')})
             </li>
           ))}
           <li>

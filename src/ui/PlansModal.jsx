@@ -8,8 +8,9 @@ export function PlansModal({ index, currentId, onLoad, onRename, onDuplicate, on
   useEscape(() => (renaming ? setRenaming(null) : onClose()));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-label="Saved plans" onClick={onClose}>
-      <div className="max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-lg bg-surface p-5 shadow-lg" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Saved plans">
+      <button type="button" tabIndex={-1} aria-hidden="true" className="absolute inset-0 cursor-default bg-black/40" onClick={onClose} />
+      <div className="relative max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-lg bg-surface p-5 shadow-lg">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="display text-xl text-ink">Saved plans</h2>
           <div className="flex gap-2">

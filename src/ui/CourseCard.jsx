@@ -243,7 +243,7 @@ function MoreInstructors({ courseId, names, hidden }) {
         role="dialog"
         aria-label={`All ${names.length} instructors for ${courseId}`}
         tabIndex={-1}
-        className="fixed z-[70] max-h-72 overflow-auto rounded-md border border-line bg-surface p-2 shadow-lg outline-none"
+        className="fixed z-[70] max-h-72 overflow-auto rounded-md border border-line bg-surface p-2 shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         style={{ left: pos.left, width: pos.width, top: pos.top, bottom: pos.bottom }}
       >
         <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
@@ -299,9 +299,11 @@ function gradeOptionLabel(g) {
 function StatusControl({ courseId, status, grade, onSetStatus, onSetGrade }) {
   const stop = (e) => e.stopPropagation();
   return (
-    <span className="chip-line gap-1.5 py-0.5" onMouseDown={stop} onClick={stop}>
+    <span className="chip-line gap-1.5 py-0.5">
       <select
         aria-label={`Status of ${courseId}`}
+        onMouseDown={stop}
+        onClick={stop}
         value={status}
         onChange={(e) => onSetStatus(e.target.value)}
         className={`status-select text-xs font-medium ${STATUS_TONE[status]}`}
@@ -311,6 +313,8 @@ function StatusControl({ courseId, status, grade, onSetStatus, onSetGrade }) {
       {status === 'completed' && (
         <select
           aria-label={`Grade in ${courseId}`}
+          onMouseDown={stop}
+          onClick={stop}
           value={grade || ''}
           onChange={(e) => onSetGrade(e.target.value || null)}
           className={`status-select text-xs font-semibold ${grade ? 'text-ink' : 'text-ink-3'}`}

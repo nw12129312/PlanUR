@@ -517,7 +517,7 @@ export function Checklist({ data, plan, progress, violations, clustersNeeded, on
         <div>
           <h3 className="label-caps mb-2">
             Rule checks
-            {violations.length === 0 && <span className="ml-2 font-normal text-good">all clear</span>}
+            {violations.length === 0 && <span className="ml-2 font-normal text-ink-3">all clear</span>}
           </h3>
           <div className="space-y-2.5">
             {[...errors, ...warnings, ...infos].map((x, i) => (

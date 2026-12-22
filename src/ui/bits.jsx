@@ -31,8 +31,8 @@ export function Meter({ have, need, complete, count = true }) {
     <div className="flex items-center gap-2 min-w-0">
       <div className="h-1.5 flex-1 rounded-full bg-surface-2 overflow-hidden" role="presentation">
         <div
-          className={`h-full rounded-full transition-[width] ${complete ? 'bg-good' : 'bg-accent'}`}
-          style={{ width: `${pct}%`, transitionDuration: 'var(--dur)' }}
+          className={`h-full w-full origin-left transition-transform ${complete ? 'bg-good' : 'bg-accent'}`}
+          style={{ transform: `scaleX(${pct / 100})`, transitionDuration: 'var(--dur)' }}
         />
       </div>
       {count && <span className="tnum shrink-0 text-xs font-medium text-ink-3">{have}/{need}</span>}

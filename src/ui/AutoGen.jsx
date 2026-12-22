@@ -89,7 +89,7 @@ export function GenerateBar({ plan, data, onGenerate, onLockAll, onClear, canCle
           <span className="text-ink-3" aria-hidden="true">·</span>
           <span className="max-w-[10rem] truncate">{styleMeta.label}</span>
           {(scopeKey !== 'all' || accelerated) && (
-            <><span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" /><span className="sr-only">(custom settings)</span></>
+            <span className="text-ink-3">· custom</span>
           )}
           <Icon name="chevronDown" size="sm" className="text-ink-3 transition-transform group-open/opts:rotate-180" />
         </summary>
@@ -152,8 +152,9 @@ export function GenerateBar({ plan, data, onGenerate, onLockAll, onClear, canCle
 export function CoverageModal({ coverage, onAdjust, onProceed }) {
   useEscape(onAdjust);
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-label="Divisional coverage warning" onClick={onAdjust}>
-      <div className="w-full max-w-md rounded-lg bg-surface p-6 shadow-lg" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Divisional coverage warning">
+      <button type="button" tabIndex={-1} aria-hidden="true" className="absolute inset-0 cursor-default bg-black/40" onClick={onAdjust} />
+      <div className="relative w-full max-w-md rounded-lg bg-surface p-6 shadow-lg">
         <h2 className="display mb-1 flex items-center gap-2 text-xl text-ink">
           <Icon name="warning" size="md" className="text-warn" /> Check your divisional coverage
         </h2>
@@ -236,8 +237,9 @@ export function DiffModal({ base, result, data, onApply, onClose }) {
   });
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-label="Review generated changes" onClick={onClose}>
-      <div className="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-lg bg-surface shadow-lg" onClick={(e) => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Review generated changes">
+      <button type="button" tabIndex={-1} aria-hidden="true" className="absolute inset-0 cursor-default bg-black/40" onClick={onClose} />
+      <div className="relative flex max-h-[85vh] w-full max-w-2xl flex-col rounded-lg bg-surface shadow-lg">
         <header className="flex items-center gap-2 px-4 pb-2 pt-4">
           <h2 className="display text-xl text-ink">Review generated changes</h2>
           <span className="text-xs text-ink-3">{ops.length} change{ops.length === 1 ? '' : 's'}</span>
