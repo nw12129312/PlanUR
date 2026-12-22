@@ -173,7 +173,7 @@ export function AdvisorPacket({
       </section>
 
       <section>
-        <h2>AP · IB · Transfer credit</h2>
+        <h2>AP, IB and transfer credit</h2>
         {plan.transfer.length === 0 && !(plan.transferExams || []).length ? (
           <p>None recorded.</p>
         ) : (

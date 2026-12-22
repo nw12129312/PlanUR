@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from './icons.jsx';
-import { Button, Select, SevChip, Tag } from './bits.jsx';
+import { Button, Select, SevChip, Tag, useEscape } from './bits.jsx';
 import { ruleInfo } from '../engine/rules.js';
 import { SCHEDULE_STYLES, styleOf } from '../engine/scheduleStyle.js';
 
@@ -150,6 +150,7 @@ export function GenerateBar({ plan, data, onGenerate, onLockAll, onClear, canCle
 // "Go back" is the primary/default action; proceeding requires a deliberate
 // click on the secondary button.
 export function CoverageModal({ coverage, onAdjust, onProceed }) {
+  useEscape(onAdjust);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-label="Divisional coverage warning" onClick={onAdjust}>
       <div className="w-full max-w-md rounded-lg bg-surface p-6 shadow-lg" onClick={(e) => e.stopPropagation()}>
@@ -226,6 +227,7 @@ export function DiffModal({ base, result, data, onApply, onClose }) {
   const ops = useMemo(() => diffPlans(base, result.plan), [base, result.plan]);
   const [selected, setSelected] = useState(() => new Set(ops.map(opKey)));
   const errors = result.violations.filter((v) => v.severity === 'error');
+  useEscape(onClose);
 
   const toggle = (k) => setSelected((old) => {
     const s = new Set(old);

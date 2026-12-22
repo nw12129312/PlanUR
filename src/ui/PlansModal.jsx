@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Icon } from './icons.jsx';
-import { Button, TextInput } from './bits.jsx';
+import { Button, TextInput, useEscape } from './bits.jsx';
 
 export function PlansModal({ index, currentId, onLoad, onRename, onDuplicate, onDelete, onClose, onNew }) {
   const [renaming, setRenaming] = useState(null);
   const [name, setName] = useState('');
+  useEscape(() => (renaming ? setRenaming(null) : onClose()));
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-label="Saved plans" onClick={onClose}>

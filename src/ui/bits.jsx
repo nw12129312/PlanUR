@@ -12,6 +12,17 @@ function optionMatches(option, query) {
   return tokens.every((t) => hay.includes(t));
 }
 
+// Close a dialog on Escape, as the other dialogs already do.
+export function useEscape(onEscape) {
+  const ref = useRef(onEscape);
+  ref.current = onEscape;
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') ref.current?.(); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
+}
+
 // A progress bar. Pass count={false} when the have/need figure is already
 // shown on the label row, so the number is not repeated beside the bar.
 export function Meter({ have, need, complete, count = true }) {
@@ -20,7 +31,7 @@ export function Meter({ have, need, complete, count = true }) {
     <div className="flex items-center gap-2 min-w-0">
       <div className="h-1.5 flex-1 rounded-full bg-surface-2 overflow-hidden" role="presentation">
         <div
-          className={`h-full rounded-full transition-all ${complete ? 'bg-good' : 'bg-accent'}`}
+          className={`h-full rounded-full transition-[width] ${complete ? 'bg-good' : 'bg-accent'}`}
           style={{ width: `${pct}%`, transitionDuration: 'var(--dur)' }}
         />
       </div>
